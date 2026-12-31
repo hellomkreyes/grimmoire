@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>The Grimmoire</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta
+      name="description"
+      content="A witch's grimoire you stand inside. Light the magic circle, look around the room, and look all the way up."
+    />
+    <link rel="canonical" href="https://grim.chibimuere.com/" />
+    <meta name="theme-color" content="#0c0518" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://grim.chibimuere.com/" />
+    <meta property="og:title" content="The Grimmoire" />
+    <meta
+      property="og:description"
+      content="A witch's grimoire you stand inside. Light the magic circle, look around the room, and look all the way up."
+    />
+    <meta property="og:image" content="https://grim.chibimuere.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A glowing purple magic circle ringed with angel numbers, binary and moon phases, with sparkles around it and The Grimmoire across the middle."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preload" href="fonts/vt323.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/jacquard-24.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <noscript><link rel="stylesheet" href="css/no-script.css" /></noscript>
+  </head>
+  <body class="intro">
+    <noscript
+      ><p class="nojs">
+        The Grimmoire is a room you stand inside, and the walls are built with JavaScript. Turn it on and come back in.
+        In the meantime, here are the pages, and the kettle is still warm.
+      </p></noscript
+    >
+    <canvas id="rain" aria-hidden="true"></canvas><canvas id="hex" aria-hidden="true"></canvas>
+    <header id="bar">
+      <button id="mb" type="button" aria-expanded="false" aria-controls="menu">Contents</button>
+      <h1 id="t" aria-label="The Grimmoire">The Grim<span class="au">m</span>oire</h1>
+      <button id="pb" type="button" aria-pressed="false">Pause</button>
+    </header>
+    <nav id="menu" aria-label="Contents" hidden>
+      <h3>Read them here</h3>
+      <ul id="m1"></ul>
+      <h3>Their own websites</h3>
+      <ul id="m2"></ul>
+      <button id="again" type="button">Draw the circle again</button
+      ><button id="snd" type="button" aria-pressed="false">Sound: off</button>
+    </nav>
+    <p id="big" aria-hidden="true">
+      <span>The<br />Grim<span class="au">m</span>oire</span>
+    </p>
+    <div id="gate" hidden>
+      <button class="btn" id="g1" type="button">Light the circle</button
+      ><button class="btn" id="g0" type="button">Light it without sound</button>
+    </div>
+    <button class="btn" id="skip" type="button" hidden>Skip to the room</button>
+    <main id="room" aria-label="A round room of hexagons">
+      <ul id="hexes"></ul>
+      <div id="backroom" hidden>
+        <button class="br" id="b200" type="button"><b>200</b>Back to the circle</button>
+        <div class="br" id="b404"><b>404</b>The Backrooms<br />Not open yet</div>
+      </div>
+      <button class="turn" id="tl" type="button" aria-label="Turn left">&lt;</button>
+      <p id="hint"><span>Drag to look around</span></p>
+      <button class="turn" id="tr" type="button" aria-label="Turn right">&gt;</button>
+    </main>
+    <div id="stage" hidden>
+      <button class="btn" id="back" type="button">Back to the room</button><i hidden></i>
+      <section class="scr R" id="s1" data-n="Start at Lola's Altar">
+        <!-- prettier-ignore -->
+        <div class="x a moth" aria-hidden="true">  \,,/
+(\_o o_/)
+ ) \ / (   lola?
+(_/ ^ \_)</div>
+        <div class="tv">
+          <h2>START AT LOLA'S ALTAR</h2>
+          <p id="out" aria-live="polite">
+            Good evening, and do come in. You are standing at your Lola’s altar, which was here long before you logged
+            on and has been expecting you. You may leave by way of your own family tree or through the gift shop, though
+            I would keep one eye on that gift shop.
+          </p>
+          <div class="cmds">
+            <button class="btn" type="button">&gt; LOOK</button><button class="btn" type="button">&gt; ASK LOLA</button
+            ><button class="btn" type="button">&gt; GO SHOPPING</button>
+          </div>
+        </div>
+      </section>
+      <section class="scr Lf" id="s2" data-n="Built on Holy Ground">
+        <div class="tv win">
+          <h2>Built on Holy Ground</h2>
+          <div class="in">
+            <p>
+              Every one of these churches is standing on something older. Tap a tile and lift it gently. The people
+              underneath have waited a long while to be introduced.
+            </p>
+            <div id="mines"></div>
+            <p id="dug" role="status">0 of 6 uncovered</p>
+          </div>
+        </div>
+      </section>
+      <section class="scr R" id="s3" data-n="Beads, Saints and Goddesses">
+        <div class="x b badges">
+          <span>Best viewed by candlelight</span><span>100% cursed</span><span>View source, coward</span>
+        </div>
+        <div class="tv">
+          <h2>~* Beads, Saints and Goddesses *~</h2>
+          <p>
+            Here are 59 lives strung on a single rosary. You will meet a serpent who eats moons and, I am delighted to
+            say, Sailor Saturn. Turn the beads and see who comes to say hello.
+          </p>
+          <table>
+            <tr>
+              <th id="who" scope="col"></th>
+            </tr>
+            <tr>
+              <td id="mys"></td>
+            </tr>
+          </table>
+          <div class="ring" role="group" aria-label="Webring">
+            <button class="btn" type="button" data-r="-1">&lt;&lt; Prev</button
+            ><button class="btn" type="button" data-r="0">Random</button
+            ><button class="btn" type="button" data-r="1">Next &gt;&gt;</button>
+          </div>
+        </div>
+      </section>
+      <section class="scr R" id="s5" data-n="Dancing Into the Dark">
+        <!-- prettier-ignore -->
+        <div class="x a kao" aria-hidden="true">(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧<br>receipts</div>
+        <div class="tv">
+          <div id="vid">
+            <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="eyes"></svg>
+          </div>
+          <div class="sub">
+            <h2>Dancing Into the Dark</h2>
+            <p>
+              “Inner Dance is not a dance.” We have that from Pi Villaraza, who founded Innerdance and ought to know.
+              The comments, bless them, have brought receipts.
+            </p>
+            <button class="btn" id="vb" type="button" aria-pressed="false">Pause comments</button>
+          </div>
+        </div>
+      </section>
+      <section class="scr Lf" id="s6" data-n="Blood, Bones and the Vatican Vault">
+        <div class="x doge" aria-hidden="true">
+          <span style="left: 6%; top: 22%; color: #ff9bdb">such relic</span
+          ><span style="right: 2%; top: 34%; color: #9be8d0">very bone</span
+          ><span style="left: 0; top: 63%; color: #e2caff">much ketchup</span
+          ><span style="right: 10%; top: 80%; color: #fff">wow</span>
+        </div>
+        <div class="tv">
+          <h2>Saint relics, ranked by how much saint is in them</h2>
+          <ul class="tier">
+            <li>
+              <b style="background: #ff8fd0">First</b>
+              <div>
+                <span>bone</span><span>blood</span><span>hair</span><span>teeth</span><span>the entire skull</span>
+              </div>
+            </li>
+            <li>
+              <b style="background: #d3b5ff">Second</b>
+              <div><span>their clothes</span><span>their rosary</span><span>their chair</span></div>
+            </li>
+            <li>
+              <b style="background: #9be8d0">Third</b>
+              <div><span>a cloth that touched the first two</span></div>
+            </li>
+          </ul>
+          <p>
+            Now you can tell them apart, should a bishop ever ask you at dinner. You’ll find the rest in Blood, Bones
+            and the Vatican Vault, along with my favourite detail: the Vatican doesn’t use these names at all.
+          </p>
+        </div>
+      </section>
+      <section class="scr R" id="s7" data-n="Notes From the Old Gods">
+        <div class="tv pg">
+          <h2>Notes From the Old Gods</h2>
+          <p>
+            This is a reading diary, and you are most welcome to read over my shoulder. It wanders through Anitismo and
+            Blumentritt at the unhurried pace old books deserve.
+          </p>
+          <p>
+            Two of them are open on the desk at present: <em>Anitismo</em>, by de los Reyes, and Blumentritt’s
+            <em>Dictionary of Philippine Mythology</em>. Do mind the bookmarks.
+          </p>
+        </div>
+      </section>
+      <section class="scr Lf" id="s8" data-n="The Witch's Reading List">
+        <div class="tv pg">
+          <h2>The Witch's Reading List</h2>
+          <p>
+            You may be curious about the babaylan, or Southeast Asian magic, or shadow work, or the green things that
+            grow by the back door. Wherever your curiosity lives, begin small.
+          </p>
+          <p><strong>Buy three, not thirty.</strong> The other twenty-seven will forgive you.</p>
+          <ol>
+            <li><em>Babaylan: Filipinos and the Call of the Indigenous</em>, ed. Leny Mendoza Strobel</li>
+            <li><em>The Book of Candle Magic</em>, Madame Pamita</li>
+            <li><em>Grace and Mercy in Her Wild Hair</em>, Ramprasad Sen</li>
+          </ol>
+        </div>
+      </section>
+      <section class="scr Lf" id="s10" data-n="Build a Coven 101">
+        <div class="tv pg">
+          <h2>Build a Coven 101</h2>
+          <p>Every coven begins with somebody saying a thing like this out loud:</p>
+          <blockquote>“Lola, you’re right. I am magic.”</blockquote>
+          <p>
+            The goal is to gather a community of filipinos, with emphasis on women and gender fluid folks, who are
+            <em>organically</em> looking for their roots and ancestry.
+          </p>
+          <p>Together, let us share the stories they have to tell from the collective.</p>
+        </div>
+      </section>
+      <section class="scr Lf" id="s12" data-n="What Is a Grimoire?">
+        <div class="tv man">
+          <p class="mh" aria-hidden="true"><span>GRIMOIRE(7)</span><span>Witch&rsquo;s Manual</span></p>
+          <h2>What Is a Grimoire?</h2>
+          <h3>Name</h3>
+          <p>grimoire: a textbook of magic. One says &ldquo;grim-WAHR&rdquo;, and one is allowed to enjoy it.</p>
+          <h3>Synopsis</h3>
+          <p class="cl">grimoire <span>[--charm]</span> <span>[--summon]</span> <span>[--ask-the-stars]</span></p>
+          <h3>Description</h3>
+          <p>
+            Before you run a strange command, <em>man</em> will tell you kindly what it is about to do. A grimoire
+            offers you the same courtesy with spells. I do recommend reading it first.
+          </p>
+          <div class="mb">
+            <button class="btn" id="db" type="button" aria-haspopup="dialog">Read the chapter</button
+            ><button class="btn" id="dq" type="button">Press q to quit</button>
+          </div>
+        </div>
+      </section>
+      <section class="scr R" id="s13" data-n="The Law of Consent">
+        <div class="tv ck">
+          <h2>The Law of Consent</h2>
+          <p>
+            This is the first rule of the house, and I will give it to you exactly as it was given to me.
+            <strong>Shit ain’t gonna affect you unless you say so.</strong> That includes mentally. Now, let us
+            practise.
+          </p>
+          <div class="rq" role="group" aria-label="Permission request">
+            <p id="cq" role="status"><b>A weird vibe from 2014</b> would like to affect you.</p>
+            <div class="mb">
+              <button class="btn" type="button">Deny</button><button class="btn" type="button">Deny, but louder</button
+              ><button class="btn" type="button">Allow</button>
+            </div>
+          </div>
+          <p>
+            The same courtesy runs the other way. If somebody has not said yes, you do not cast it, however pure your
+            intentions and however fine their cheekbones. A love spell overrides another person’s free will, and that is
+            why you won’t find one taught here.
+          </p>
+        </div>
+      </section>
+      <section class="scr Lf" id="s14" data-n="The Mundane">
+        <div class="tv mu">
+          <h2>The Mundane</h2>
+          <p>
+            This is the everyday stuff, the usual and the commonplace, and I would like you to become terribly good at
+            it. Once you know by heart what always happens, anything out of the ordinary will practically wave at you.
+          </p>
+          <p class="tk">One line in this log is waving. Do tap it.</p>
+          <ol id="ml">
+            <li>
+              <button type="button" data-odd><span>03:33</span> kettle on. nobody was up</button>
+            </li>
+            <li>
+              <button type="button"><span>06:40</span> kettle on</button>
+            </li>
+            <li>
+              <button type="button"><span>06:52</span> dog next door barks at nothing</button>
+            </li>
+            <li>
+              <button type="button"><span>07:15</span> streetlight goes off</button>
+            </li>
+            <li>
+              <button type="button"><span>08:05</span> crow, same fence, same crow</button>
+            </li>
+            <li>
+              <button type="button"><span>18:20</span> elevator stops on 4 for no reason</button>
+            </li>
+          </ol>
+          <p id="mr" role="status">Before you call it a sign, be so good as to ask whether it’s just Tuesday.</p>
+        </div>
+      </section>
+      <section class="scr R" id="s15" data-n="Discernment">
+        <div class="tv cp">
+          <div class="ct">
+            <p>Select all squares with</p>
+            <h2>Lola</h2>
+            <p>If you find none, simply press Verify.</p>
+          </div>
+          <div id="cg" role="group" aria-label="Nine moths">
+            <button type="button" aria-pressed="false" aria-label="purple moth">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="100" height="100" fill="#cdbbe8" />
+                <g transform="rotate(-8 50 50)">
+                  <path d="M50 36Q28 26 5 46Q8 68 48 60ZM50 36Q72 26 95 46Q92 68 52 60Z" fill="#7b4bc4" />
+                  <path d="M48 54Q20 58 26 80Q40 86 50 62ZM52 54Q80 58 74 80Q60 86 50 62Z" fill="#9d73dd" />
+                  <path d="M27 40L33 48L26 55L20 47ZM73 40L67 48L74 55L80 47Z" fill="#cdbbe8" />
+                  <path d="M50 31Q61 36 58 60L50 82L42 60Q39 36 50 31Z" fill="#2b1838" />
+                  <path
+                    d="M47 33Q42 22 31 18M53 33Q58 22 69 18"
+                    fill="none"
+                    stroke="#2b1838"
+                    stroke-width="8"
+                    stroke-dasharray="1.6 1.8"
+                  />
+                </g>
+              </svg></button
+            ><button type="button" aria-pressed="false" aria-label="brown moth">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="100" height="100" fill="#e9d9b8" />
+                <g transform="rotate(14 50 50)">
+                  <path d="M50 36Q28 26 5 46Q8 68 48 60ZM50 36Q72 26 95 46Q92 68 52 60Z" fill="#8d6236" />
+                  <path d="M48 54Q20 58 26 80Q40 86 50 62ZM52 54Q80 58 74 80Q60 86 50 62Z" fill="#b3874e" />
+                  <path d="M27 40L33 48L26 55L20 47ZM73 40L67 48L74 55L80 47Z" fill="#e9d9b8" />
+                  <path d="M50 31Q61 36 58 60L50 82L42 60Q39 36 50 31Z" fill="#2b1838" />
+                  <path
+                    d="M47 33Q42 22 31 18M53 33Q58 22 69 18"
+                    fill="none"
+                    stroke="#2b1838"
+                    stroke-width="8"
+                    stroke-dasharray="1.6 1.8"
+                  />
+                </g>
+              </svg></button
+            ><button type="button" aria-pressed="false" aria-label="pale moth in the dark">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="100" height="100" fill="#26153d" />
+                <g transform="rotate(0 50 50)">
+                  <path d="M50 36Q28 26 5 46Q8 68 48 60ZM50 36Q72 26 95 46Q92 68 52 60Z" fill="#cbb4f0" />
+                  <path d="M48 54Q20 58 26 80Q40 86 50 62ZM52 54Q80 58 74 80Q60 86 50 62Z" fill="#a487d8" />
+                  <path d="M27 40L33 48L26 55L20 47ZM73 40L67 48L74 55L80 47Z" fill="#26153d" />
+                  <path d="M50 31Q61 36 58 60L50 82L42 60Q39 36 50 31Z" fill="#2b1838" />
+                  <path
+                    d="M47 33Q42 22 31 18M53 33Q58 22 69 18"
+                    fill="none"
+                    stroke="#2b1838"
+                    stroke-width="8"
+                    stroke-dasharray="1.6 1.8"
+                  />
+                </g>
+              </svg></button
+            ><button type="button" aria-pressed="false" aria-label="grey moth, tilted">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="100" height="100" fill="#d6cfe2" />
+                <g transform="rotate(28 50 50)">
+                  <path d="M50 36Q28 26 5 46Q8 68 48 60ZM50 36Q72 26 95 46Q92 68 52 60Z" fill="#55446e" />
+                  <path d="M48 54Q20 58 26 80Q40 86 50 62ZM52 54Q80 58 74 80Q60 86 50 62Z" fill="#7a6699" />
+                  <path d="M27 40L33 48L26 55L20 47ZM73 40L67 48L74 55L80 47Z" fill="#d6cfe2" />
+                  <path d="M50 31Q61 36 58 60L50 82L42 60Q39 36 50 31Z" fill="#2b1838" />
+                  <path
+                    d="M47 33Q42 22 31 18M53 33Q58 22 69 18"
+                    fill="none"
+                    stroke="#2b1838"
+                    stroke-width="8"
+                    stroke-dasharray="1.6 1.8"
+                  />
+                </g>
+              </svg></button
+            ><button type="button" aria-pressed="false" aria-label="pink moth wearing glasses">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="100" height="100" fill="#f1d3df" />
+                <g transform="rotate(0 50 50)">
+                  <path d="M50 36Q28 26 5 46Q8 68 48 60ZM50 36Q72 26 95 46Q92 68 52 60Z" fill="#a3416f" />
+                  <path d="M48 54Q20 58 26 80Q40 86 50 62ZM52 54Q80 58 74 80Q60 86 50 62Z" fill="#cc6d96" />
+                  <path d="M27 40L33 48L26 55L20 47ZM73 40L67 48L74 55L80 47Z" fill="#f1d3df" />
+                  <path d="M50 31Q61 36 58 60L50 82L42 60Q39 36 50 31Z" fill="#2b1838" />
+                  <path
+                    d="M47 33Q42 22 31 18M53 33Q58 22 69 18"
+                    fill="none"
+                    stroke="#2b1838"
+                    stroke-width="8"
+                    stroke-dasharray="1.6 1.8"
+                  />
+                  <path d="M37 34h11v9h-11zM52 34h11v9h-11zM48 37h4" fill="#fff" stroke="#c8102e" stroke-width="3" />
+                </g>
+              </svg></button
+            ><button type="button" aria-pressed="false" aria-label="blue moth">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="100" height="100" fill="#1a2b35" />
+                <g transform="rotate(-20 50 50)">
+                  <path d="M50 36Q28 26 5 46Q8 68 48 60ZM50 36Q72 26 95 46Q92 68 52 60Z" fill="#8fb9c4" />
+                  <path d="M48 54Q20 58 26 80Q40 86 50 62ZM52 54Q80 58 74 80Q60 86 50 62Z" fill="#5f8d9a" />
+                  <path d="M27 40L33 48L26 55L20 47ZM73 40L67 48L74 55L80 47Z" fill="#1a2b35" />
+                  <path d="M50 31Q61 36 58 60L50 82L42 60Q39 36 50 31Z" fill="#2b1838" />
+                  <path
+                    d="M47 33Q42 22 31 18M53 33Q58 22 69 18"
+                    fill="none"
+                    stroke="#2b1838"
+                    stroke-width="8"
+                    stroke-dasharray="1.6 1.8"
+                  />
+                </g>
+              </svg></button
+            ><button type="button" aria-pressed="false" aria-label="dusty moth">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="100" height="100" fill="#e4e0d0" />
+                <g transform="rotate(8 50 50)">
+                  <path d="M50 36Q28 26 5 46Q8 68 48 60ZM50 36Q72 26 95 46Q92 68 52 60Z" fill="#6f6a55" />
+                  <path d="M48 54Q20 58 26 80Q40 86 50 62ZM52 54Q80 58 74 80Q60 86 50 62Z" fill="#958f74" />
+                  <path d="M27 40L33 48L26 55L20 47ZM73 40L67 48L74 55L80 47Z" fill="#e4e0d0" />
+                  <path d="M50 31Q61 36 58 60L50 82L42 60Q39 36 50 31Z" fill="#2b1838" />
+                  <path
+                    d="M47 33Q42 22 31 18M53 33Q58 22 69 18"
+                    fill="none"
+                    stroke="#2b1838"
+                    stroke-width="8"
+                    stroke-dasharray="1.6 1.8"
+                  />
+                </g>
+              </svg></button
+            ><button type="button" aria-pressed="false" aria-label="neon moth">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="100" height="100" fill="#3a1d5c" />
+                <g transform="rotate(-14 50 50)">
+                  <path d="M50 36Q28 26 5 46Q8 68 48 60ZM50 36Q72 26 95 46Q92 68 52 60Z" fill="#ff9bdb" />
+                  <path d="M48 54Q20 58 26 80Q40 86 50 62ZM52 54Q80 58 74 80Q60 86 50 62Z" fill="#c765a5" />
+                  <path d="M27 40L33 48L26 55L20 47ZM73 40L67 48L74 55L80 47Z" fill="#3a1d5c" />
+                  <path d="M50 31Q61 36 58 60L50 82L42 60Q39 36 50 31Z" fill="#2b1838" />
+                  <path
+                    d="M47 33Q42 22 31 18M53 33Q58 22 69 18"
+                    fill="none"
+                    stroke="#2b1838"
+                    stroke-width="8"
+                    stroke-dasharray="1.6 1.8"
+                  />
+                </g>
+              </svg></button
+            ><button type="button" aria-pressed="false" aria-label="green moth">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="100" height="100" fill="#cfe0d2" />
+                <g transform="rotate(20 50 50)">
+                  <path d="M50 36Q28 26 5 46Q8 68 48 60ZM50 36Q72 26 95 46Q92 68 52 60Z" fill="#3f6f56" />
+                  <path d="M48 54Q20 58 26 80Q40 86 50 62ZM52 54Q80 58 74 80Q60 86 50 62Z" fill="#6a9c80" />
+                  <path d="M27 40L33 48L26 55L20 47ZM73 40L67 48L74 55L80 47Z" fill="#cfe0d2" />
+                  <path d="M50 31Q61 36 58 60L50 82L42 60Q39 36 50 31Z" fill="#2b1838" />
+                  <path
+                    d="M47 33Q42 22 31 18M53 33Q58 22 69 18"
+                    fill="none"
+                    stroke="#2b1838"
+                    stroke-width="8"
+                    stroke-dasharray="1.6 1.8"
+                  />
+                </g>
+              </svg>
+            </button>
+          </div>
+          <div class="cf">
+            <p id="cr" role="status">Is that moth really Lola or is it just a moth?</p>
+            <button class="btn" id="cv" type="button">Verify</button>
+          </div>
+          <div class="cn">
+            <h3>Discernment</h3>
+            <p>
+              A lot of us really fucking need it, and I say so with love. Look at everything around a thing before you
+              decide what it means. After that, trust your gut, and lend an ear to your inner knowing. It rarely shouts.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="scr Lf" id="s16" data-n="The Clairs">
+        <div class="tv cl8">
+          <h2>The Clairs</h2>
+          <p>
+            These are the different senses for connecting to the universe, and you needn’t have all of them. Think of
+            them as input devices. Tick whichever ones you have plugged in, and answer honestly, for nobody is marking
+            this.
+          </p>
+          <ul id="cs">
+            <li>
+              <label
+                ><input type="checkbox" value="Clairvoyance" /><span
+                  ><b>Clairvoyance</b> <i>clear seeing</i><br />Images, symbols, visions, dreams</span
+                ></label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" value="Clairaudience" /><span
+                  ><b>Clairaudience</b> <i>clear hearing</i><br />An inner voice, phrases, tones, music</span
+                ></label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" value="Clairsentience" /><span
+                  ><b>Clairsentience</b> <i>clear feeling</i><br />Emotions or vibes you pick up in your body</span
+                ></label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" value="Claircognizance" /><span
+                  ><b>Claircognizance</b> <i>clear knowing</i><br />You just know, with no logical trail</span
+                ></label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" value="Clairtangency" /><span
+                  ><b>Clairtangency</b> <i>clear touching</i><br />Impressions from holding objects</span
+                ></label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" value="Clairgustance" /><span
+                  ><b>Clairgustance</b> <i>clear tasting</i><br />Tastes with no physical source</span
+                ></label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" value="Clairalience" /><span
+                  ><b>Clairalience</b> <i>clear smelling</i><br />Scents with no physical source</span
+                ></label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" value="Clairempathy" /><span
+                  ><b>Clairempathy</b> <i>clear emotion</i><br />Other people’s feelings, as if they were yours</span
+                ></label
+              >
+            </li>
+          </ul>
+          <p id="co" role="status">0 of 8 detected. Have you tried turning yourself off and on again?</p>
+        </div>
+      </section>
+      <section class="scr R" id="s17" data-n="Your First Moves">
+        <div class="tv qs">
+          <p class="qh">Quest log</p>
+          <h2>Your First Moves</h2>
+          <p>
+            You will be relieved to hear there is no entrance exam. The way in runs through your own family, so begin
+            with Lola and let the courses and the spell lists wait their turn.
+          </p>
+          <ol id="ql">
+            <li>
+              <label><input type="checkbox" /><span>Interview your elders</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" /><span>Tend an ancestor altar</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" /><span>Learn atang</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" /><span>Ask permission outdoors</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" /><span>Learn whose land you’re on</span></label>
+            </li>
+            <li>
+              <label><input type="checkbox" /><span>Join a circle, read, write it down</span></label>
+            </li>
+          </ol>
+          <p id="qr" role="status">
+            Begin with whichever one tempts you. There is no order, and nobody is holding a stopwatch.
+          </p>
+          <button class="btn" id="hb" type="button" aria-haspopup="dialog">Open the full guide</button>
+        </div>
+      </section>
+    </div>
+    <dialog id="def" class="rd" aria-labelledby="wh">
+      <header><span>man 7 grimoire</span><button class="btn" id="dc" type="button">Close chapter</button></header>
+      <article>
+        <h2 id="wh" tabindex="-1">What Is a Grimoire?</h2>
+        <p>
+          Come in, sit anywhere, and mind the binary. A grimoire is a textbook of magic. Picture the instruction booklet
+          that used to come in the box with a game, suppose that the game is the universe, and suppose the booklet was
+          photocopied by monks.
+        </p>
+        <p>In this house we have a shorter answer: a book you can put spiritual info in that everyone can use.</p>
+        <h3>What it’s for</h3>
+        <p>For the most part it is a how-to, and a patient one. A classic grimoire will teach you to:</p>
+        <ul>
+          <li>make talismans and amulets, which are lucky charms with a job to do</li>
+          <li>cast spells and charms</li>
+          <li>ask polite questions about what is coming, which we call divination</li>
+          <li>call up angels, spirits, gods and demons, ideally with some plan for afterwards</li>
+        </ul>
+        <p>
+          You will hear people call it a Book of Shadows, and we forgive them. That name belongs to Gerald Gardner, who
+          put his together around 1950 and treated it as a personal cookbook of spells. Think of the grimoire as the
+          textbook, and of a Book of Shadows as everything you scribbled in its margins.
+        </p>
+        <h3>It’s just grammar</h3>
+        <p>
+          I must be honest with you, because nobody can prove where the word came from. The favourite answer is
+          <em>gramaire</em>, the Old French for grammar. In a time when few people could read, a book full of rules in a
+          language you didn’t speak must have looked a great deal like sorcery.
+        </p>
+        <p>
+          <em>Glamour</em> comes from the very same word. Somebody swapped an R for an L, and all at once grammar was an
+          enchantment and had much better lighting. So a grimoire is a syntax guide, darling. Say the right words in the
+          right order and something happens. Forget a single semicolon and you will be standing alone in a circle,
+          feeling rather silly.
+        </p>
+        <p class="cx"><span>gramaire</span><span>grimoire</span></p>
+        <p class="cx"><span>gramaire</span><span>grammar</span><span>glamour</span></p>
+        <h3>The real ones</h3>
+        <dl>
+          <div>
+            <dt>Clay tablets, Mesopotamia</dt>
+            <dd>
+              The oldest written spells we know of. Consider them version 1.0, saved to clay, and still legible, which
+              is more than I can say for most of my floppy disks.
+            </dd>
+          </div>
+          <div>
+            <dt>Picatrix</dt>
+            <dd>
+              A book of star magic, written in Arabic in the 10th century. Europe had to wait until the 13th for the
+              Latin port.
+            </dd>
+          </div>
+          <div>
+            <dt>The Sworn Book of Honorius</dt>
+            <dd>From the 13th century. And yes, you did have to swear.</dd>
+          </div>
+          <div>
+            <dt>The Key of Solomon</dt>
+            <dd>
+              The famous one. It went from hand to hand in the 1500s with King Solomon’s name on the cover, and by 1599
+              the Church had placed it on the list of banned books. I can think of no warmer review.
+            </dd>
+          </div>
+        </dl>
+        <p>
+          Books of magic were also among the first things anyone printed. Hand people a new technology and they will
+          have it doing witchcraft by teatime. I say this to you, with affection, from a website.
+        </p>
+        <h3>You’ve seen one before</h3>
+        <ul class="sh">
+          <li>
+            <svg viewBox="0 0 80 104" aria-hidden="true">
+              <path d="M4 4H76V100H4Z" fill="#1d5a34" />
+              <path d="M4 4H15V100H4Z" fill="#0f351d" />
+              <path
+                d="M45 18L68 72H22Z"
+                fill="none"
+                stroke="#e7c75a"
+                stroke-width="3"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+              <path d="M45 38L56 64H34Z" fill="#e7c75a" />
+              <path
+                d="M24 86H66"
+                fill="none"
+                stroke="#e7c75a"
+                stroke-width="3"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div>
+              <h4>The Grimmerie</h4>
+              <p class="fr">Wicked</p>
+              <p>
+                A green girl finds a book, and the book knows a talented girl when it sees one. In Gregory Maguire’s
+                1995 novel a sorcerer carried it there from our own world, so strictly speaking it is an import. We
+                should be very proud.
+              </p>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 80 104" aria-hidden="true">
+              <path d="M4 4H76V100H4Z" fill="#17131c" />
+              <path d="M4 4H15V100H4Z" fill="#000" />
+              <path d="M22 58L20 26L33 42L45 18L57 42L70 26L68 58L56 52L45 66L34 52Z" fill="#c8102e" />
+              <path
+                d="M24 78H66M32 88H58"
+                fill="none"
+                stroke="#c8102e"
+                stroke-width="3"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+              <path d="M45 34L49 44L45 54L41 44Z" fill="#ffd0d0" />
+            </svg>
+            <div>
+              <h4>The Darkhold</h4>
+              <p class="fr">WandaVision</p>
+              <p>
+                It also answers to the Book of the Damned, which ought to have been a hint. A demon named Chthon carved
+                its first spells into a mountain. Wanda takes it with her when she leaves Westview, and I regret to say
+                she does not start a book club.
+              </p>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 80 104" aria-hidden="true">
+              <path d="M4 4H76V100H4Z" fill="#4a2d1c" />
+              <path d="M4 4H15V100H4Z" fill="#2b180d" />
+              <path
+                d="M45 26C62 40 62 58 45 66C28 58 28 40 45 26Z"
+                fill="none"
+                stroke="#e9cf9c"
+                stroke-width="3"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+              <path
+                d="M27 70C28 48 42 40 58 50C58 68 44 78 27 70Z"
+                fill="none"
+                stroke="#e9cf9c"
+                stroke-width="3"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+              <path
+                d="M63 70C62 48 48 40 32 50C32 68 46 78 63 70Z"
+                fill="none"
+                stroke="#e9cf9c"
+                stroke-width="3"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div>
+              <h4>The Book of Shadows</h4>
+              <p class="fr">Charmed</p>
+              <p>
+                Imagine the family cookbook, with demons where the casseroles should be. A Halliwell ancestor began it
+                in 1693, and it has the good sense to protect itself from evil. The villains keep a copy of their own,
+                and theirs is called the Grimoire.
+              </p>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 80 104" aria-hidden="true">
+              <path d="M4 4H76V100H4Z" fill="#b98a62" />
+              <path d="M4 4H15V100H4Z" fill="#6b4528" />
+              <path
+                d="M22 20L40 34M26 18L22 26M34 24L30 32M50 88L70 74M54 80L58 90M62 75L66 84"
+                fill="none"
+                stroke="#4a2a14"
+                stroke-width="3"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+              <path d="M24 56Q45 34 68 56Q45 76 24 56Z" fill="#fff6e4" stroke="#4a2a14" stroke-width="3" />
+              <path d="M46 46L56 52V60L46 66L37 60V52Z" fill="#3c7f9b" />
+              <path
+                d="M46 52V60"
+                fill="none"
+                stroke="#0b1c26"
+                stroke-width="5"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div>
+              <h4>Winifred’s Book</h4>
+              <p class="fr">Hocus Pocus</p>
+              <p>
+                This one was a present from the devil. It is bound in human skin and has an eye that follows you about
+                the room, and Winifred calls it “Book”, the way one might address a favourite cat. Be gentle with it in
+                the sequel, where it cries.
+              </p>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 80 104" aria-hidden="true">
+              <path d="M4 4H76V100H4Z" fill="#3b3a30" />
+              <path d="M4 4H15V100H4Z" fill="#1f1e18" />
+              <path d="M24 24Q45 12 66 24L62 62L45 88L28 62Z" fill="#8d8767" />
+              <path d="M31 40L41 45L31 49ZM59 40L49 45L59 49ZM36 66H54L45 74Z" fill="#14130e" />
+              <path
+                d="M45 48L41 58H49"
+                fill="none"
+                stroke="#14130e"
+                stroke-width="2"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div>
+              <h4>The Necronomicon</h4>
+              <p class="fr">H. P. Lovecraft, then Evil Dead</p>
+              <p>
+                Lovecraft invented it and said so quite openly. People went looking for it all the same, and one
+                enterprising student slipped a card for it into Yale’s library catalogue. I can’t condone that, though I
+                did admire the penmanship.
+              </p>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 80 104" aria-hidden="true">
+              <path d="M4 4H76V100H4Z" fill="#15161c" />
+              <path d="M4 4H15V100H4Z" fill="#000" />
+              <path
+                transform="rotate(0 45 48)"
+                d="M45 48C31 38 32 25 40 27Q45 29 45 33Q45 29 50 27C58 25 59 38 45 48Z"
+                fill="#cfd3dc"
+                stroke="#15161c"
+                stroke-width="2.5"
+              />
+              <path
+                transform="rotate(72 45 48)"
+                d="M45 48C31 38 32 25 40 27Q45 29 45 33Q45 29 50 27C58 25 59 38 45 48Z"
+                fill="#cfd3dc"
+                stroke="#15161c"
+                stroke-width="2.5"
+              />
+              <path
+                transform="rotate(144 45 48)"
+                d="M45 48C31 38 32 25 40 27Q45 29 45 33Q45 29 50 27C58 25 59 38 45 48Z"
+                fill="#cfd3dc"
+                stroke="#15161c"
+                stroke-width="2.5"
+              />
+              <path
+                transform="rotate(216 45 48)"
+                d="M45 48C31 38 32 25 40 27Q45 29 45 33Q45 29 50 27C58 25 59 38 45 48Z"
+                fill="#cfd3dc"
+                stroke="#15161c"
+                stroke-width="2.5"
+              />
+              <path
+                transform="rotate(288 45 48)"
+                d="M45 48C31 38 32 25 40 27Q45 29 45 33Q45 29 50 27C58 25 59 38 45 48Z"
+                fill="#cfd3dc"
+                stroke="#15161c"
+                stroke-width="2.5"
+              />
+              <path
+                d="M45 50Q48 72 40 86"
+                fill="none"
+                stroke="#cfd3dc"
+                stroke-width="4"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+              <path
+                d="M22 14L30 22M68 14L62 24M66 92L58 82"
+                fill="none"
+                stroke="#c8102e"
+                stroke-width="2"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div>
+              <h4>The five-leaf grimoire</h4>
+              <p class="fr">Black Clover</p>
+              <p>
+                At fifteen, everyone is given a grimoire at a rather grand ceremony. Asta, the only child without a drop
+                of magic, goes home with nothing. Have patience with him, because the scruffy one with the demon inside
+                is on its way.
+              </p>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 80 104" aria-hidden="true">
+              <path d="M4 4H76V100H4Z" fill="#efe4c4" />
+              <path d="M4 4H15V100H4Z" fill="#b08f45" />
+              <path
+                d="M46 44V88M46 74Q32 74 30 62M46 80Q60 78 62 66"
+                fill="none"
+                stroke="#4f7a45"
+                stroke-width="3"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+              <path transform="rotate(0 46 42)" d="M46 42Q37 30 46 20Q55 30 46 42Z" fill="#7f9cf2" />
+              <path transform="rotate(60 46 42)" d="M46 42Q37 30 46 20Q55 30 46 42Z" fill="#5a7be0" />
+              <path transform="rotate(120 46 42)" d="M46 42Q37 30 46 20Q55 30 46 42Z" fill="#7f9cf2" />
+              <path transform="rotate(180 46 42)" d="M46 42Q37 30 46 20Q55 30 46 42Z" fill="#5a7be0" />
+              <path transform="rotate(240 46 42)" d="M46 42Q37 30 46 20Q55 30 46 42Z" fill="#7f9cf2" />
+              <path transform="rotate(300 46 42)" d="M46 42Q37 30 46 20Q55 30 46 42Z" fill="#5a7be0" />
+              <path d="M46 37L51 40V45L46 48L41 45V40Z" fill="#f4c542" />
+            </svg>
+            <div>
+              <h4>Every silly spellbook</h4>
+              <p class="fr">Frieren</p>
+              <p>
+                She has lived a thousand years and could learn anything at all, and what she collects is small, useless
+                spells. One of them turns sweet grapes sour. I have rarely approved of a student more.
+              </p>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 80 104" aria-hidden="true">
+              <path d="M4 4H76V100H4Z" fill="#f3f1ec" />
+              <path d="M4 4H15V100H4Z" fill="#b9b4a8" />
+              <path
+                d="M26 24H66V84H26Z"
+                fill="none"
+                stroke="#6d675a"
+                stroke-width="2"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+              <path
+                d="M32 42L43 46M60 42L49 46M46 46V60H42M35 70Q46 64 58 70"
+                fill="none"
+                stroke="#3a362d"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div>
+              <h4>Grimoire Weiss</h4>
+              <p class="fr">NieR</p>
+              <p>
+                A talking book who believes he is better than you. As Liam O’Brien provides the voice, it is very hard
+                to argue with him.
+              </p>
+            </div>
+          </li>
+        </ul>
+        <p>And here you are, standing in the middle of one. It suits you.</p>
+        <footer>
+          <p class="so">
+            <strong>I did check. You may too:</strong> <a href="https://en.wikipedia.org/wiki/Grimoire">Grimoire</a>,
+            <a href="https://www.saturdayeveningpost.com/2021/03/in-a-word-the-dark-magic-of-grammar/"
+              >The dark magic of grammar</a
+            >, <a href="https://en.wikipedia.org/wiki/Book_of_Shadows">Book of Shadows</a>,
+            <a href="https://time.com/7177201/wicked-grimmerie-origins/">The Grimmerie</a>,
+            <a
+              href="https://www.marvel.com/articles/movies/doctor-strange-in-the-multiverse-of-madness-darkhold-book-of-vishanti"
+              >The Darkhold</a
+            >, <a href="https://en.wikipedia.org/wiki/Book_of_Shadows_(Charmed)">Charmed</a>,
+            <a href="https://d23.com/hocus-pocus-archives-items/">Winifred’s Book</a>,
+            <a href="https://en.wikipedia.org/wiki/Necronomicon">The Necronomicon</a>,
+            <a href="https://blackclover.fandom.com/wiki/Grimoire">Black Clover</a>,
+            <a href="https://tvtropes.org/pmwiki/pmwiki.php/Manga/SousouNoFrieren">Frieren</a>,
+            <a href="https://www.thegamer.com/nier-replicant-grimoire-weiss-facts/">Grimoire Weiss</a>
+          </p>
+          <button class="btn" id="dn" type="button">Next chapter: The Law of Consent</button>
+        </footer>
+      </article>
+    </dialog>
+    <dialog id="how" class="rd" aria-labelledby="hh">
+      <header><span>quest log</span><button class="btn" id="hc" type="button">Close chapter</button></header>
+      <article>
+        <h2 id="hh" tabindex="-1">Your First Moves</h2>
+        <p>
+          Let us settle one thing at the door. You don’t get to call yourself a babaylan. That title is like a Verified
+          badge, and your community pins it on you after years of showing up. What you can be, starting this very
+          evening, is an amazing member of the server.
+        </p>
+        <p>
+          This is where a beginner begins. You will find that most of it is already waiting in your Lola’s stories, and
+          the rest is at Seafood City.
+        </p>
+        <h3>1. Interview your elders</h3>
+        <p>
+          Put the kettle on and ask about the stories, the provinces, the languages, the photos and the pamahiin your
+          family actually followed. If you’re shy, here are four good openers:
+        </p>
+        <ul>
+          <li>What province and language are we from, on each side?</li>
+          <li>What did Lola do when someone got sick? Did anyone do tawas or hilot?</li>
+          <li>Which saints did we pray to, and for what?</li>
+          <li>What were we told never to do outside at night?</li>
+        </ul>
+        <h3>2. Tend an ancestor altar</h3>
+        <p>
+          Photos, candles and flowers will do beautifully, with a saint if your family is Catholic. Offer food on death
+          anniversaries. If all you have is a shelf, it counts. So does a windowsill, and I have a soft spot for the
+          windowsills.
+        </p>
+        <h3>3. Learn atang</h3>
+        <p>
+          This is food offered with a prayer, during Undas, on death anniversaries and on the 40th day. Suman, rice and
+          eggs are traditional. If you wept through <em>Coco</em>, you already understand the idea. Now put some
+          bibingka on the ofrenda.
+        </p>
+        <h3>4. Ask permission outdoors</h3>
+        <p>
+          Before you walk into a forest or a river, say “tabi-tabi po”. Nobody has quite pinned down where the phrase
+          came from, and it hardly matters, because what you are practising is courtesy. Unseen neighbours deserve good
+          manners as much as the visible ones do.
+        </p>
+        <h3>5. Learn whose land you’re on</h3>
+        <p>
+          In Toronto, that means learning the treaty and the nations of this place, and then being useful to them by
+          supporting Indigenous-led groups.
+        </p>
+        <h3>6. Join a circle, read, write it down</h3>
+        <p>
+          You are not meant to do this alone. The Center for Babaylan Studies runs a virtual study circle. Read
+          <em>Babaylan: Filipinos and the Call of the Indigenous</em> first, and write down what you learn for whoever
+          comes after you. That journal of yours, tea stains and all, is the grimoire.
+        </p>
+        <h3>The skill tree</h3>
+        <p>
+          Here is Filipino folk magic, along with how much of it is yours to pick up. Some doors open when you knock,
+          and some have a teacher standing in them.
+        </p>
+        <dl class="mp">
+          <div>
+            <dt>Pwera usog <span class="tg t0">Open to you</span></dt>
+            <dd>
+              A spoken counter-charm, for when a stranger’s compliment comes in a little too warm. We can all agree to
+              skip the spit cross.
+            </dd>
+          </div>
+          <div>
+            <dt>Saint protections <span class="tg t0">Open to you</span></dt>
+            <dd>A St. Benedict medal by the door, or a Santo Niño keeping an eye on the house.</dd>
+          </div>
+          <div>
+            <dt>Tawas <span class="tg t1">Ask your family</span></dt>
+            <dd>
+              Reading shapes in alum, wax or egg. Think of it as the folk healer’s <code>console.log</code>. It won’t
+              fix anything by itself, but it does print something for you to interpret.
+            </dd>
+          </div>
+          <div>
+            <dt>Hilot <span class="tg t2">Teacher only</span></dt>
+            <dd>Healing massage and bodywork, learned under the hands of someone who knows.</dd>
+          </div>
+          <div>
+            <dt>Orasyon <span class="tg t2">Teacher only</span></dt>
+            <dd>Prayers in Latin, Spanish and local languages, handed on by a teacher.</dd>
+          </div>
+          <div>
+            <dt>Anting-anting <span class="tg t2">Teacher only</span></dt>
+            <dd>
+              Amulets that blend animism and Catholic symbols. By all means study the history. The real ones stay in a
+              lineage.
+            </dd>
+          </div>
+          <div>
+            <dt>Kulam and barang <span class="tg t3">Skip</span></dt>
+            <dd>
+              Hexing. In real life it is mostly a diagnosis, and hardly ever something that anyone in the room has done.
+            </dd>
+          </div>
+          <div>
+            <dt>Gayuma <span class="tg t3">Skip</span></dt>
+            <dd>Love magic. It overrides consent, so we leave it on the shelf.</dd>
+          </div>
+        </dl>
+        <h3>Inventory</h3>
+        <p>I have splendid news about the budget. Most of the altar is just groceries.</p>
+        <dl class="iv">
+          <div>
+            <dt>Buy</dt>
+            <dd>Ginger, garlic, salt, rice, suman, coconut oil, candles, flowers.</dd>
+          </div>
+          <div>
+            <dt>Grow</dt>
+            <dd>
+              Lemongrass, ginger, pandan, Cuban oregano, rosemary. Do bring the lemongrass in before the nights drop to
+              about 10 °C, as it feels the cold.
+            </dd>
+          </div>
+          <div>
+            <dt>Leave it</dt>
+            <dd>
+              White sage, store smudge kits, palo santo, betel to chew, and animal parts like turtle shell and coral.
+            </dd>
+          </div>
+        </dl>
+        <h3>Seasonal events</h3>
+        <dl class="iv">
+          <div>
+            <dt>Nov 1 and 2</dt>
+            <dd>Undas, with candles, flowers, prayer and a good deal of kakanin.</dd>
+          </div>
+          <div>
+            <dt>Dec 16 to 24</dt>
+            <dd>Simbang Gabi, which is nine dawns of Mass near the longest night. Bring a scarf.</dd>
+          </div>
+          <div>
+            <dt>Holy Week</dt>
+            <dd>In Siquijor’s healing tradition, the spirit world opens on Good Friday.</dd>
+          </div>
+          <div>
+            <dt>Any day</dt>
+            <dd>Death anniversaries. Every family keeps its own list, and nobody else’s repo has yours.</dd>
+          </div>
+        </dl>
+        <h3>If you see these, close the tab</h3>
+        <p>I am a patient teacher, and even so I would like you to leave the room at once if you meet:</p>
+        <ul>
+          <li>someone selling the title “babaylan”, or an initiation into it</li>
+          <li>a “certified babaylan” weekend course, as no such certificate exists</li>
+          <li>a teacher with no named lineage, community or teacher of their own</li>
+          <li>curses, hexes or love-binding for hire</li>
+          <li>anything that “replaces your doctor”</li>
+        </ul>
+        <p class="dr"><strong>Ritual sits next to medical care, never in place of it.</strong></p>
+        <footer>
+          <p class="so">
+            <strong>Receipts:</strong>
+            <a href="https://www.centerforbabaylanstudies.org/faqs">Center for Babaylan Studies</a>,
+            <a href="https://asianethnology.org/article/1755/download">the folk healer study</a>,
+            <a href="https://stuartxchange.org/Tawas.html">tawas</a>,
+            <a href="https://newsinfo.inquirer.net/1853659/remembering-the-dead-understanding-atang-why-it-endures"
+              >atang</a
+            >, <a href="https://sikodiwa.substack.com/p/animist-practices-in-a-catholic-country">asking permission</a>,
+            <a href="https://www.hcn.org/issues/52-10/indigenous-affairs-sage-advice/">white sage</a>,
+            <a href="https://www.torontomastergardeners.ca/askagardener/lemongrass/">lemongrass</a>. What’s “open to
+            you” is my own take.
+          </p>
+          <p class="so">
+            If your hands are restless and you’d like something to try tonight, you can
+            <a href="https://claude.ai/artifact/JEybAKJqkubwMghyiEtVSk">learn to read a candle</a>.
+          </p>
+          <button class="btn" id="hn" type="button">Next chapter: Start at Lola’s Altar</button>
+        </footer>
+      </article>
+    </dialog>
+    <script src="js/walls.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="js/shaders.js"></script>
+    <script src="js/pictures.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/room.js"></script>
+    <script src="/bantay.js" defer></script>
+  </body>
+</html>

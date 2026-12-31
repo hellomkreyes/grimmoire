@@ -1,0 +1,73 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+const axe = async (page, where) => {
+  const { violations } = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
+  const found = violations.map((v) => `${where}: ${v.id} ${v.nodes.map((n) => n.target + " " + n.failureSummary).join(" | ")}`);
+  expect.soft(found).toEqual([]);
+};
+const fits = async (page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+
+// opens the page and collects anything that goes wrong, including any request to another host
+async function open(page, { reduced = true } = {}) {
+  await page.emulateMedia({ reducedMotion: reduced ? "reduce" : "no-preference" });
+  const problems = [];
+  page.on("pageerror", (e) => problems.push(e.message));
+  page.on("response", (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
+  page.on("request", (r) => !/^(http:\/\/localhost|data:|blob:)/.test(r.url()) && problems.push(`outside: ${r.url()}`));
+  await page.goto("/");
+  return problems;
+}
+
+test("the circle waits to be lit, then opens onto the room", async ({ page }) => {
+  const problems = await open(page, { reduced: false });
+  await expect(page.locator("#g0")).toBeVisible();
+  await axe(page, "circle");
+  await page.locator("#g0").click();
+  await page.locator("#skip").click();
+  await expect(page.locator("#mb")).toBeVisible();
+  await page.locator("#pb").click();
+  await axe(page, "room");
+  await fits(page);
+  expect(problems).toEqual([]);
+});
+
+test("every chapter opens, fits and passes axe", async ({ page }) => {
+  test.setTimeout(240_000);
+  const problems = await open(page);
+  await page.locator("#mb").click();
+  await axe(page, "contents");
+  const names = await page.locator("#m1 button").allTextContents();
+  expect(names).toHaveLength(14);
+  for (const name of names) {
+    if (!(await page.locator("#menu").isVisible())) await page.locator("#mb").click();
+    await page.locator("#m1 button").filter({ hasText: name }).first().click();
+    await expect(page.locator(".scr.on")).toHaveCount(1);
+    await expect(page.locator(".scr.on h2").first()).toBeFocused();
+    await axe(page, name);
+    await fits(page);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#stage")).toBeHidden();
+  }
+  expect(problems).toEqual([]);
+});
+
+test("open sites are real links and closed ones are not", async ({ page }) => {
+  await open(page);
+  await page.locator("#mb").click();
+  const links = await page.locator("#m2 a").evaluateAll((a) => a.map((x) => x.href));
+  expect(links).toHaveLength(7);
+  for (const link of links) expect(link).toMatch(/^https:\/\/(chibimuere\.com|claude\.ai)\//);
+  await expect(page.locator("#m2 .no")).toHaveCount(4);
+});
+
+test("without JavaScript the chapters are one long page", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.locator(".nojs")).toBeVisible();
+  await expect(page.locator(".scr h2").first()).toBeVisible();
+  await expect(page.locator("#s12 .tv")).toBeVisible();
+  await context.close();
+});

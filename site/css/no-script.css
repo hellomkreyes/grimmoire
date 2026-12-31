@@ -1,0 +1,44 @@
+/* no JavaScript: there is no room to stand in, so every chapter is simply one long page */
+html,
+body {
+  height: auto;
+  overflow: visible !important;
+}
+canvas,
+#bar button,
+#menu,
+#room,
+#big,
+#back,
+#stage dialog,
+.scr :is(button, .cmds, .ring, .x) {
+  display: none;
+}
+#bar {
+  position: static;
+}
+#stage {
+  display: block !important; /* it carries the hidden attribute until a chapter opens */
+  position: static;
+  height: auto;
+  overflow: visible;
+}
+#stage .scr {
+  position: static;
+  display: block;
+  visibility: visible;
+  min-height: 0;
+  padding: 24px 16px;
+}
+#stage .tv {
+  max-width: 46rem;
+  max-height: none;
+  margin: 0 auto;
+  transform: none;
+}
+.nojs {
+  max-width: 34em;
+  margin: 24px auto;
+  padding: 0 20px;
+  font-size: 20px;
+}
