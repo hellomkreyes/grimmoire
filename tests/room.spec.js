@@ -57,9 +57,9 @@ test("open sites are real links and closed ones are not", async ({ page }) => {
   await open(page);
   await page.locator("#mb").click();
   const links = await page.locator("#m2 a").evaluateAll((a) => a.map((x) => x.href));
-  expect(links).toHaveLength(7);
+  expect(links).toHaveLength(9);
   for (const link of links) expect(link).toMatch(/^https:\/\/(chibimuere\.com|claude\.ai)\//);
-  await expect(page.locator("#m2 .no")).toHaveCount(4);
+  await expect(page.locator("#m2 .no")).toHaveCount(2);
 });
 
 test("without JavaScript the chapters are one long page", async ({ browser, baseURL }) => {
