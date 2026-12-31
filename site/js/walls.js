@@ -34,10 +34,10 @@ const SITES = [
     ["ceromancy", "Ceromancy", "https://claude.ai/artifact/JEybAKJqkubwMghyiEtVSk", 12],
     ["almanac", "The Long Night Almanac", "https://claude.ai/artifact/MRKjRcdorZdzj1ivuVjA6m", 2],
     ["calendar", "Calendar Without Rulers", "https://chibimuere.com/calendar/", 3],
+    ["feeling", "What Feeling Consumes You", "https://chibimuere.com/exhale/", 5],
+    ["babaylan", "Rediscovering the Babaylan", "https://chibimuere.com/babaylan/", 10],
     ["wheel", "Wheel of Life", "", 6],
-    ["feeling", "What Feeling Consumes You", "", 5],
     ["bible", "The Reverse Engineered Bible", "", 8],
-    ["babaylan", "Rediscovering the Babaylan", "", 10],
   ],
   OPEN = SITES.filter((s) => s[2]).length;
 const HW = TAU / N,
