@@ -81,9 +81,20 @@ test("open sites are real links and closed ones are not", async ({ page }) => {
   await open(page);
   await page.locator("#mb").click();
   const links = await page.locator("#m2 a").evaluateAll((a) => a.map((x) => x.href));
-  expect(links).toHaveLength(11);
-  for (const link of links) expect(link).toMatch(/^https:\/\/(chibimuere\.com|claude\.ai)\//);
+  expect(links).toHaveLength(12);
+  for (const link of links) expect(link).toMatch(/^https:\/\/((grim\.)?chibimuere\.com|claude\.ai)\//);
   await expect(page.locator("#m2 .no")).toHaveCount(1);
+});
+
+test("the salt sound pad opens from its own folder, plays and passes axe", async ({ page }) => {
+  const problems = await open(page);
+  await page.goto("/salt-beat/");
+  await page.locator(".pad").first().click();
+  await page.locator("#ready button").first().click();
+  await expect(page.locator("#loop")).toHaveAttribute("aria-pressed", "true");
+  await axe(page, "salt pad");
+  await fits(page);
+  expect(problems).toEqual([]);
 });
 
 test("without JavaScript the chapters are one long page", async ({ browser, baseURL }) => {
