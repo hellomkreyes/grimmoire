@@ -20,6 +20,7 @@ const ART = {
   drafts: "img/drafts.jpg",
   salt: "img/salt.jpg",
   geometry: "img/geometry.jpg",
+  aura: "img/aura.jpg",
 };
 // ---------- the walls: fourteen hexagons around, two rows high ----------
 // lower row: chapters you read here (their picture is drawn in digits). upper row: websites (a window in colour) (chapters can sit there too, as [chapter, column] in HIGH)
@@ -43,6 +44,7 @@ const SITES = [
     ["drafts", "Save to Drafts", "https://claude.ai/artifact/MEXfpK2yH3fjGJfuCDFv5B", 7],
     ["salt", "Salt Séance", "https://grim.chibimuere.com/salt-beat/", 4],
     ["geometry", "Sacred Geometry", "https://grim.chibimuere.com/sacred-geometry/", 6],
+    ["aura", "Aura Farming 101", "https://grim.chibimuere.com/aura-farming/", 9],
   ],
   OPEN = SITES.filter((s) => s[2]).length;
 const HW = TAU / N,

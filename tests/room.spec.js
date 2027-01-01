@@ -81,7 +81,7 @@ test("open sites are real links and closed ones are not", async ({ page }) => {
   await open(page);
   await page.locator("#mb").click();
   const links = await page.locator("#m2 a").evaluateAll((a) => a.map((x) => x.href));
-  expect(links).toHaveLength(13);
+  expect(links).toHaveLength(14);
   for (const link of links) expect(link).toMatch(/^https:\/\/((grim\.)?chibimuere\.com|claude\.ai)\//);
   await expect(page.locator("#m2 .no")).toHaveCount(0);
 });
@@ -112,6 +112,23 @@ test("sacred geometry opens from its own folder, explains its music and passes a
   await axe(page, "geometry notes");
   await page.keyboard.press("Escape");
   await expect(page.locator("#about")).toBeFocused();
+  await fits(page);
+  expect(problems).toEqual([]);
+});
+
+test("aura farming opens from its own folder, locks chapters until answered and passes axe", async ({ page }) => {
+  const problems = await open(page);
+  await page.goto("/aura-farming/");
+  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText("Aura Farming 101");
+  await axe(page, "aura cover");
+  await page.locator("#enter").click();
+  await page.locator('nav [data-v="aura"]').click();
+  await expect(page.locator('nav [data-v="chakras"]')).toHaveAttribute("aria-disabled", "true");
+  await axe(page, "aura chapter");
+  const next = page.locator("#on");
+  while (await next.isVisible()) await next.click();
+  await page.locator('[data-a="0"]').click();
+  await expect(page.locator('nav [data-v="chakras"]')).not.toHaveAttribute("aria-disabled", "true");
   await fits(page);
   expect(problems).toEqual([]);
 });
