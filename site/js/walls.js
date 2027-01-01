@@ -69,7 +69,7 @@ const menuRow = (ul, e) => {
 [...LOW.map((c, i) => [c, i, 0]), ...HIGH.map(([c, i]) => [c, i, 1])].forEach(([c, col, row]) => {
   slots[col + row * N] = c;
   const n = $("#s" + c).dataset.n,
-    e = label("button", n, "Read here"),
+    e = label("button", n, "Read chapter"),
     it = { e, ch: c, slot: col + row * N, ...at(col, row) };
   e.onclick = () => openCh(c, e);
   items.push(it);
@@ -85,7 +85,7 @@ const menuRow = (ul, e) => {
 });
 SITES.forEach(([k, n, u, col], i) => {
   slots[N + col] = NCH + 1 + i;
-  const e = label(u ? "a" : "div", n, u ? "Opens its own site" : "Not open yet"),
+  const e = label(u ? "a" : "div", n, u ? "Visit site" : "Not open yet"),
     it = { e, site: k, slot: N + col, ...at(col, 1) };
   if (u) {
     e.href = u;
