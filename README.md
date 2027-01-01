@@ -22,6 +22,7 @@ npm install && npm test   # opens every chapter on desktop and phone, with axe
 | Which sites have a hexagon, and which are open | `SITES` in `site/js/walls.js` |
 | The order of the chapters around the room | `LOW` in `site/js/walls.js` |
 | The pictures in the website hexagons | `site/img/` |
+| The Salt Séance sound pad, at `/salt-beat/` | `site/salt-beat/index.html` (one file, its font inside it) |
 | The magic circle, the hexagons and the binary | `site/js/shaders.js`, `site/js/pictures.js` |
 | How you move and look around | `site/js/room.js` |
 | The sound (all made in the browser, no files) | `site/js/sound.js` |
