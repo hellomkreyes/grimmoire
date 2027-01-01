@@ -37,7 +37,7 @@ const SITES = [
     ["feeling", "What Feeling Consumes You", "https://chibimuere.com/exhale/", 5],
     ["babaylan", "Rediscovering the Babaylan", "https://chibimuere.com/babaylan/", 10],
     ["wheel", "Wheel of Life", "", 6],
-    ["bible", "The Reverse Engineered Bible", "", 8],
+    ["bible", "The Reverse Engineered Bible", "https://claude.ai/artifact/8oYam5tVZbBtuCAJvy9zbk", 8],
   ],
   OPEN = SITES.filter((s) => s[2]).length;
 const HW = TAU / N,
