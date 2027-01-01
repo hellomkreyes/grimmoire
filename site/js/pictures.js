@@ -326,16 +326,16 @@ function mask(i) {
   return c;
 }
 
-// the wall pictures, 6 by 5: chapters, then websites
+// the wall pictures, 6 by 6: chapters, then websites
 const CW = 341,
   CH = 394;
 async function pictures() {
   const c = document.createElement("canvas");
   c.width = 2048;
-  c.height = 1970;
+  c.height = 2364;
   const g = c.getContext("2d");
   g.fillStyle = "#000";
-  g.fillRect(0, 0, 2048, 1970);
+  g.fillRect(0, 0, 2048, 2364);
   const cell = (i) => [((i % 6) * 2048) / 6, ((i / 6) | 0) * CH];
   for (let i = 1; i <= NCH; i++) {
     const [x, y] = cell(i - 1);
