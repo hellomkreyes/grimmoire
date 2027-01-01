@@ -53,6 +53,30 @@ test("every chapter opens, fits and passes axe", async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+test("every label stays inside its own hexagon", async ({ page }) => {
+  await open(page);
+  await page.locator("#mb").waitFor();
+  // measured flat, before the room tilts them: each line of text against the slanted sides of the glass
+  const out = await page.evaluate(() =>
+    [...document.querySelectorAll(".w:not(#sky)")].flatMap((w) => {
+      w.style.transform = "none";
+      const o = w.getBoundingClientRect();
+      const r = document.createRange();
+      return [...w.querySelectorAll("b, .st")].flatMap((e) => {
+        r.selectNodeContents(e);
+        return [...r.getClientRects()]
+          .filter((q) => {
+            const half = Math.max(o.left + 150 - q.left, q.right - o.left - 150) / 300,
+              low = Math.max(0, (q.bottom - o.top) / o.height - 0.728);
+            return half > 0.455 - low * 2 || q.top < o.top + 0.3 * o.height;
+          })
+          .map(() => e.textContent);
+      });
+    }),
+  );
+  expect(out).toEqual([]);
+});
+
 test("open sites are real links and closed ones are not", async ({ page }) => {
   await open(page);
   await page.locator("#mb").click();

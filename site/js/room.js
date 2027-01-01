@@ -238,6 +238,22 @@ function put(e, p, k, wd, R, U, Fw, f, vis) {
     ? `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(4)})`
     : "translate(-9999px,0)";
 }
+// lays a label flat on its piece of wall, so it leans and shrinks with the hexagon it belongs to
+function lay(e, { a, p }, R, U, Fw, f) {
+  const k = HW / 300,
+    dot = (m, v) => m[0] * v[0] + m[1] * v[1] + m[2] * v[2],
+    at = [p[0] - E[0], p[1] - E[1], p[2] - E[2]],
+    right = [Math.cos(a) * k, 0, Math.sin(a) * k],
+    down = [0, -k, 0],
+    z = dot(Fw, at);
+  // past the edge of sight a projection folds over itself, so those wait off stage
+  if (z < 0.3) return void (e.style.transform = "translate(-9999px,0)");
+  const col = (v) => {
+    const w = dot(Fw, v) / z;
+    return [(f * dot(R, v)) / z + (W / 2) * w, (-f * dot(U, v)) / z + (H / 2) * w, 0, w];
+  };
+  e.style.transform = `matrix3d(${[...col(right), ...col(down), 0, 0, 1, 0, ...col(at)].map((n) => n.toFixed(7)).join()})`;
+}
 function frame(now) {
   raf = 0;
   const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
@@ -332,8 +348,8 @@ function frame(now) {
   if (quiet()) green = greenT;
   if (scene == "room")
     for (const it of items) {
-      const s = HW;
-      put(it.e, it.p, s * (it.sky ? 0.8 : 1), 300, R, U, Fw, f);
+      if (it.sky) put(it.e, it.p, HW * 0.8, 300, R, U, Fw, f);
+      else lay(it.e, it, R, U, Fw, f);
     }
   else if (scene == "back") {
     put($("#b404"), [-0.56, 0.6, -2.55], 0, 1, R, U, Fw, f);
