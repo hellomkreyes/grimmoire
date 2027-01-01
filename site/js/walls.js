@@ -17,6 +17,7 @@ const ART = {
   almanac: "img/almanac.jpg",
   feeling: "img/feeling.jpg",
   bible: "img/bible.jpg",
+  drafts: "img/drafts.jpg",
 };
 // ---------- the walls: fourteen hexagons around, two rows high ----------
 // lower row: chapters you read here (their picture is drawn in digits). upper row: websites (a window in colour) (chapters can sit there too, as [chapter, column] in HIGH)
@@ -36,8 +37,9 @@ const SITES = [
     ["calendar", "Calendar Without Rulers", "https://chibimuere.com/calendar/", 3],
     ["feeling", "What Feeling Consumes You", "https://chibimuere.com/exhale/", 5],
     ["babaylan", "Rediscovering the Babaylan", "https://chibimuere.com/babaylan/", 10],
-    ["wheel", "Wheel of Life", "", 6],
     ["bible", "The Reverse Engineered Bible", "https://claude.ai/artifact/8oYam5tVZbBtuCAJvy9zbk", 8],
+    ["drafts", "Save to Drafts", "https://claude.ai/artifact/MEXfpK2yH3fjGJfuCDFv5B", 7],
+    ["wheel", "Wheel of Life", "", 6],
   ],
   OPEN = SITES.filter((s) => s[2]).length;
 const HW = TAU / N,
