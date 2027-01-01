@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Reverse Engineered Bible</title>
+<meta name="claude:search" content="The Reverse Engineered Bible is a 3D ancient tome in deep teal leather and gold, lying on a white marble altar inlaid with gold. A blue crystal on the cover wakes and light runs round a ring of glyphs, and aged vellum pages turn. Ten sacred and mythic figures, then an Apocrypha of six from Sailor Moon, Bleach, My Hero Academia, Fullmetal Alchemist and X-Men, each get a grimoire seal and twenty short verses set out as the rosary mysteries. Also has a plain Easy view.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 5.5"/><feComposite in="d" operator="in"/></filter></svg>
+<main id="world">
+  <button type="button" id="cover" class="scene">
+    <span class="sr">Open the book: The Reverse Engineered Bible</span>
+    <picture><source media="(max-aspect-ratio: 21/20)" srcset="img/dim-m.jpg"><img src="img/dim-d.jpg" alt=""></picture>
+    <picture class="lit"><source media="(max-aspect-ratio: 21/20)" srcset="img/lit-m.jpg"><img src="img/lit-d.jpg" alt=""></picture>
+    <span class="hint" aria-hidden="true">Open the book</span>
+  </button>
+  <div id="open" class="scene" hidden>
+    <picture><source media="(max-aspect-ratio: 21/20)" srcset="img/open-m.jpg"><img id="table" src="img/open-d.jpg" alt=""></picture>
+    <div id="book"></div>
+  </div>
+  <nav class="top" aria-label="Book">
+    <button type="button" class="ctl" id="toc">Contents</button>
+    <button type="button" class="ctl" id="easyBtn">Easy view</button>
+    <button type="button" class="ctl" id="calm" aria-pressed="false">Still the glow</button>
+  </nav>
+  <div id="pager" hidden>
+    <button type="button" class="ctl" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12l8 8"/></svg></button>
+    <span id="count" aria-hidden="true"></span>
+    <button type="button" class="ctl" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  </div>
+  <p id="live" class="sr" role="status"></p>
+</main>
+<main id="easy" tabindex="-1" hidden></main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
