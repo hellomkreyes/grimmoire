@@ -19,6 +19,7 @@ const ART = {
   bible: "img/bible.jpg",
   drafts: "img/drafts.jpg",
   salt: "img/salt.jpg",
+  geometry: "img/geometry.jpg",
 };
 // ---------- the walls: fourteen hexagons around, two rows high ----------
 // lower row: chapters you read here (their picture is drawn in digits). upper row: websites (a window in colour) (chapters can sit there too, as [chapter, column] in HIGH)
@@ -41,7 +42,7 @@ const SITES = [
     ["bible", "The Reverse Engineered Bible", "https://grim.chibimuere.com/bible/", 8],
     ["drafts", "Save to Drafts", "https://claude.ai/artifact/MEXfpK2yH3fjGJfuCDFv5B", 7],
     ["salt", "Salt Séance", "https://grim.chibimuere.com/salt-beat/", 4],
-    ["wheel", "Wheel of Life", "", 6],
+    ["geometry", "Sacred Geometry", "https://grim.chibimuere.com/sacred-geometry/", 6],
   ],
   OPEN = SITES.filter((s) => s[2]).length;
 const HW = TAU / N,

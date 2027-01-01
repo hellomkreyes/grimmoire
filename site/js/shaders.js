@@ -98,7 +98,7 @@ void main(){vec3 d=ray(),col=vec3(0.);float t=cyl(d,1.),y=E.y+t*d.y;
   vec2 f0=vec2((id.x+g2.x)*24.+240.,-q.y*15.+400.),ce=floor(f0),f=fract(f0);float cr=h1(vec2(ce.x,77.)),tr=fract(cr*5.+T*(.07+.07*cr)-ce.y/40.);float g=gly(48.+bit(vec2(mod(ce.x,${N * 24}.),ce.y),${N * 24}.),f);
   vec3 v=vec3(.030,.012,.075)+vec3(.45,.20,1.)*g*(.13+.75*pow(tr,5.));if(cr>.92)v+=vec3(.9,.2,.6)*g*pow(tr,5.)*.6;
   vec2 uv=g2/vec2(1.,1.1547)+.5;uv.y=1.-uv.y;
-  if(s>.5){float n=s-1.;vec2 cl=vec2(mod(n,6.),floor(n/6.));vec3 im=texture2D(at,(cl+clamp(uv,.004,.996))/vec2(6.,5.)).rgb;
+  if(s>.5){float n=s-1.;vec2 cl=vec2(mod(n,6.),floor(n/6.));vec3 im=texture2D(at,(cl+clamp(uv,.004,.996))/vec2(6.,6.)).rgb;
    if(s<${NCH}.5){float m=im.r;v+=m*(vec3(1.,.84,1.)*g*(1.25+.5*pow(tr,7.))+vec3(.42,.17,.78)*(.8+.3*sin(T*1.1+rn*6.)));}
    else v=im*(.93+.07*sin(q.y*320.))+vec3(.5,.3,1.)*g*pow(tr,12.)*.35;
    v*=1.+.22*hv;}
