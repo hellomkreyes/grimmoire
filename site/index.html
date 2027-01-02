@@ -64,20 +64,35 @@
     <main id="room" aria-label="A round room of hexagons">
       <ul id="hexes"></ul>
       <div id="backroom" hidden>
-        <button class="br" id="b200" type="button"><b>200</b>Back to the circle</button>
+        <section class="pane win200" id="win200" aria-labelledby="w200-t">
+          <div class="tb">
+            <h3 id="w200-t">200 OK</h3>
+            <button class="tb-x" id="w200-x" type="button" aria-label="Close and go back to the circle">&times;</button>
+          </div>
+          <div class="wb">
+            <p>Return to the circle.</p>
+            <div class="wr"><button class="wbtn" id="b200" type="button">OK</button></div>
+          </div>
+        </section>
         <button class="br" id="b404" type="button" aria-haspopup="dialog" aria-controls="nf"><b>404</b>The Backrooms<br />Page not found</button>
       </div>
       <div id="nf" role="dialog" aria-modal="true" aria-labelledby="nf-t" aria-describedby="nf-d" hidden>
-        <div class="nf-box">
-          <p class="nf-code" aria-hidden="true">404</p>
-          <h2 id="nf-t">This page cannot be found</h2>
-          <p id="nf-d">
-            The spell you were looking for has slipped through a crack in the binary. Nothing is missing from the
-            Grimmoire itself. Choose a way back, or go a little further in.
-          </p>
-          <div class="nf-row">
-            <button class="nf-btn" id="nf-lobby" type="button">Return to the Grimmoire lobby</button>
-            <button class="nf-btn ghost" id="nf-ex" type="button">Explore the 404 backrooms</button>
+        <div class="pane nf-box">
+          <div class="tb">
+            <h3 id="nf-h">404 · The Backrooms</h3>
+            <button class="tb-x" id="nf-x" type="button" aria-label="Close">&times;</button>
+          </div>
+          <div class="wb">
+            <p class="nf-code" aria-hidden="true">404</p>
+            <h2 id="nf-t">This page cannot be found</h2>
+            <p id="nf-d">
+              The spell you were looking for has slipped through a crack in the binary. Nothing is missing from the
+              Grimmoire itself. Choose a way back, or go a little further in.
+            </p>
+            <div class="nf-row">
+              <button class="wbtn" id="nf-lobby" type="button">Return to the Grimmoire lobby</button>
+              <button class="wbtn" id="nf-ex" type="button">Explore the 404 backrooms</button>
+            </div>
           </div>
         </div>
       </div>
