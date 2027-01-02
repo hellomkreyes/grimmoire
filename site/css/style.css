@@ -1080,6 +1080,71 @@ button.br b {
 button.br:hover {
   background: #4d1ea6;
 }
+#nf {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(5, 2, 12, 0.62);
+}
+#nf[hidden] {
+  display: none;
+}
+.nf-box {
+  width: min(440px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 26px 24px;
+  background: #170a2b;
+  outline: 2px solid #b07cff;
+  box-shadow: 0 0 40px #6b2fd1;
+  color: #f4ecff;
+  font: 16px/1.5 monospace;
+}
+.nf-box .nf-code {
+  margin: 0 0 4px;
+  font: 400 56px/1 VT323, monospace;
+  color: #fff3a6;
+}
+.nf-box h2 {
+  margin: 4px 0 10px;
+  font: 400 30px/1.1 VT323, monospace;
+  color: #d9b8ff;
+}
+.nf-box p {
+  margin: 0 0 18px;
+  font-size: 15px;
+}
+.nf-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.nf-btn {
+  min-height: 48px;
+  min-width: 44px;
+  padding: 10px 16px;
+  background: #4d1ea6;
+  color: #fff;
+  border: 0;
+  outline: 1px solid #d9b8ff;
+  font: 15px monospace;
+  cursor: pointer;
+}
+.nf-btn.ghost {
+  background: #170a2b;
+}
+.nf-btn:hover {
+  background: #6a32d1;
+}
+.nf-btn:focus-visible,
+#b404:focus-visible,
+#b200:focus-visible {
+  outline: 3px solid #fff3a6;
+  outline-offset: 3px;
+}
 #backroom[hidden],
 #hexes[hidden],
 #skip[hidden],
