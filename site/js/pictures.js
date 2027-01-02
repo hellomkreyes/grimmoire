@@ -315,7 +315,7 @@ const PIC = [
 ];
 PIC.length = 7;
 PIC.push(...MORE);
-// 18: Draw Your Own Circle
+// 18: How to Build Your Own Magic Circle
 PIC.push((g) => {
   L(g, ci(0, 0, 0.9), 0.06);
   for (let i = 0; i < 6; i++) L(g, ci(Math.sin((i * TAU) / 6) * 0.4, -Math.cos((i * TAU) / 6) * 0.4, 0.4), 0.035);
