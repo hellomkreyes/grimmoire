@@ -377,7 +377,126 @@ sets:[[
 ['The Charge That Was Never Drawn','In a draft unused he ran at the giant with bare hands, all outlined in white fire.','X-Men ’97, unused draft'],
 ['The Shrines and the Guild','The faithful raised web shrines, and the LeBeau Library held 287 tales by 106 hands.','fandom'],
 ['Taken into the Archive','When the old board failed, the whole library was lifted up into AO3 and kept.','fandom'],
-['Rogue and Remy','At last the two who could not touch were wed, in the year 2018, and the shippers wept.','comics, reception']]]}
+['Rogue and Remy','At last the two who could not touch were wed, in the year 2018, and the shippers wept.','comics, reception']]]},
+{ id:'usagi', from:'Sailor Moon', name:'Sailor Moon', book:'The Book of the Moon Princess', epithet:'A crybaby who charged, and stayed a girl', c:['#d1548e','#f6e3ff'], sigil:'moon', extra:true,
+about:'From Sailor Moon, by Naoko Takeuchi. Usagi Tsukino is a clumsy schoolgirl who turns out to be a reborn moon princess, with guardians who fought beside her for lifetimes. This is fiction. Its mythic roots run through Selene and Endymion, the Moon and the sleeping shepherd.',
+sets:[[
+['A Talking Cat and a Brooch','A black cat with a crescent on her brow found a clumsy schoolgirl in Juban, and called her a guardian. A brooch was given, and nobody asked her first.','manga'],
+['Gathering the Guardians','One by one she found the others of the Moon Kingdom and befriended them, and each meeting was a recognition.','manga, arc-level fit'],
+['Reborn in Juban','The Silver Millennium ended, and the queen spent her last strength to send the dead to be born again. The princess came as an ordinary girl, Tsukino, moon’s field.','manga'],
+['The Charge to Find the Princess','She took up the mission to find the lost princess and the Silver Crystal, not yet knowing that both were herself.','manga'],
+['The Masked Stranger Was Endymion','Each night a masked man saved her, and slowly she remembered the moon. He was Endymion, the beloved she had lost.','manga, myth: Selene and Endymion']],[
+['Moon Prism Power','In her first transformation a schoolgirl was anointed Sailor Moon, and the moon’s power came in.','manga'],
+['The Silver Crystal Wakes','The Silver Crystal, a royal heirloom able to revive a planet, answered her, and it cost her dearly.','manga'],
+['Healing the Enemy','In the 1990s anime her attacks purified rather than destroyed, and her foes were given back to people.','anime, variant'],
+['Princess Serenity Revealed','Her true form showed through the schoolgirl: the moon princess of the Sea of Serenity.','manga'],
+['The Holy Grail','The cup of the Last Supper, in Christian legend, powered Super Sailor Moon. It is borrowed, and the fandom knows it.','manga, Christian legend']],[
+['The Forbidden Love','A princess loved a prince of Earth across a forbidden border, on the night before the golden age fell.','manga, arc-level fit'],
+['The Guardians Fall','At the end of the Dark Kingdom her friends fell one after another, to clear her way to Beryl.','manga, unverified'],
+['Her Daughter Wears Her Face','The adult Black Lady, her own future daughter, wore her face and a dark crescent, and claimed her husband.','manga'],
+['Galaxia’s Harvest','Galaxia took the Sailor Crystals of the galaxy for Chaos, and Usagi went on alone while her friends were taken.','manga, Stars arc'],
+['The Fall of the Moon Kingdom','Beryl’s revolt, driven by Queen Metalia, destroyed the Silver Millennium, and the queen and prince died in the war.','manga']],[
+['She Returns Before Saturn’s Swing','Sailor Moon seemed to die, and her return stayed the judgement of Saturn upon the Earth.','manga'],
+['Sailor Cosmos','The child Chibi-Chibi turned out to be Sailor Cosmos, Usagi’s far-future self, with white hair and a winged staff.','manga, Cosmos films'],
+['Into the Galaxy Cauldron','She dived into the Galaxy Cauldron, destroyed Chaos, and poured the stolen crystals back to their owners.','manga, Stars arc'],
+['The Queen Asleep in Crystal','In the thirtieth century Neo-Queen Serenity lay frozen in crystal while others kept watch. In the old myth the moon visited a sleeper; here the moon is the sleeper.','manga, myth inverted'],
+['Neo-Queen Serenity of Crystal Tokyo','She reigned over Crystal Tokyo with King Endymion, and her fans still keep a feast day for her.','manga, reception']]]},
+
+{ id:'saya', from:'Blood+', name:'Saya Otonashi', book:'The Book of the Chiropteran Queen', epithet:'Who forgot, was given a name, and gave it away', c:['#7a1f2e','#e8d6c9'], sigil:'blade', extra:true,
+about:'From Blood+, an anime by Production I.G that aired in 2005 and 2006. A schoolgirl with amnesia fights the bat-like Chiropterans with a katana and her own blood. Her story carries a light and shadow twin myth: Saya, raised and named, against Diva, kept nameless in a tower. This is fiction.',
+sets:[[
+['The Forgotten Weapon','An amnesiac schoolgirl who wanted only an ordinary life learned she was the only thing that could kill the monsters.','anime'],
+['George’s House in Okinawa','She was raised by George, a former soldier, and his sons. It was a borrowed family that loved her without knowing what she was.','anime'],
+['Born from the Cocoon, 1833','A mummified Chiropteran held two cocoons. Saya hatched from one, and her twin Diva from the other.','anime flashback'],
+['Raised in the Zoo','Joel raised Saya as his daughter on his estate, while Diva was kept nameless in a tower.','anime flashback'],
+['She Finds Her Twin and Names Her','She found the caged girl and gave her a name. The finding brought no joy, for the naming set her twin free.','anime flashback, inverse']],[
+['The First Taste of Blood','To wake into the fighter she was, she had to drink blood.','anime'],
+['Haji Made Chevalier','By accident she gave Haji her blood, and made her friend into a knight bound to her for good.','anime flashback'],
+['The Vow to Kill Every Chiropteran','With the Red Shield she vowed to end her sister’s line, and in the end herself as well.','anime'],
+['Red Eyes in Battle','In battle her eyes turned red, and the shy schoolgirl showed her true form: a queen who healed at once.','anime'],
+['Blood Along the Groove','Her blood ran along the groove of her katana. Struck by it, the Chiropterans crystallised and died. Her given blood was the only cure.','anime']],[
+['Joel’s Birthday, 1883','She opened the tower door, and Diva sang, and everyone at the birthday party died.','anime flashback'],
+['George’s Death','Her adoptive father was lost in the Chiropteran war, and the first blow fell on the life she had wanted.','anime'],
+['A Weapon, Not a Girl','Allies and enemies alike treated her as a tool. She stayed a person while being used as a blade.','anime, arc-level fit'],
+['The Long Hunt','She pursued her sister across the world, from Okinawa to New York, with long sleeps between.','anime'],
+['The Sisters Pierce Each Other','At the opera house the twins stabbed each other, and Diva, having lost her potency, crystallised and died.','anime finale']],[
+['She Chooses to Live','Saya had meant to die with her sister. Instead she chose life.','anime finale'],
+['Haji’s Watch','Her chevalier kept a silent watch from a distance through the epilogue.','anime finale, unverified'],
+['Diva’s Daughters','Diva’s twin daughters were raised by Kai, and the enemy’s line became a new family.','anime finale'],
+['Thirty Years in the Miyagusuku Crypt','She slept thirty years in a family tomb, her body kept, not dead, while Haji watched over her.','anime finale, inference'],
+['Queen of a Dormant Fandom','Fan communities kept her cult alive for years. Today the fandom mostly sleeps, like its queen.','reception']]]},
+
+{ id:'wanda', from:'Marvel', name:'The Scarlet Witch', book:'The Book of the Witch of Chaos', epithet:'Who remade the world out of grief, and then unmade it', c:['#b3212b','#f2d27a'], sigil:'flame', extra:true,
+about:'From Marvel Comics and the Marvel Cinematic Universe. Wanda Maximoff is a witch born with chaos magic, and grief drives her story. Her comics heritage is Romani, and her years as Magneto’s daughter implied Jewish ancestry. Retcons have erased some of that, and these beads do not use it as decoration.',
+sets:[[
+['Chthon at Wundagore','The essence of the Elder God Chthon entered the newborn Wanda. It was a dark annunciation.','comics, inverse'],
+['The Twins and the Mob','She and her twin Pietro were saved from a mob by Magneto, and joined his Brotherhood.','comics'],
+['Billy and Tommy','Married to Vision, she conjured twin sons out of her own power and longing. It was a birth that could not last.','comics'],
+['Agatha’s Schooling','The old witch Agatha taught her witchcraft, and recognised what she was and what sorrow lay ahead.','comics, MCU, arc-level fit'],
+['The Children’s Crusade','Her lost sons, reborn, went looking for their mother, and found her.','comics']],[
+['The Mind Stone','She and Pietro volunteered for Hydra’s experiments, and the Stone woke a power already in her.','MCU'],
+['Avengers Assemble','The twins turned from villains to heroes, and joined the Avengers.','comics'],
+['The House of M','She remade the world into a kingdom where her children lived and mutants ruled, built out of grief.','comics'],
+['Named the Scarlet Witch','Agatha named her the Scarlet Witch, prophesied to rule or destroy the multiverse.','MCU'],
+['The Darkhold','Chthon’s book, bound in flesh, kept calling him back, and later corrupted her. It is a rite left to followers, meant to summon chaos.','comics, MCU, inverse']],[
+['Avengers Disassembled','A careless remark brought back her lost sons, and her grief broke reality.','comics, arc-level fit'],
+['The Soul in the Doll','A sorcerer forced Chthon into her body, and she was saved only when her soul was moved into a doll.','comics'],
+['The Sons Unmade','Her sons were revealed as fragments of her own power and were unmade, and her motherhood was called unreal.','comics'],
+['Holding the Hex','She enclosed a town in a Hex and kept it running through decades of sitcom life, grieving Vision.','MCU'],
+['Destroying the Darkhold','At the end she destroyed the Darkhold across the multiverse, and died with it.','MCU']],[
+['Wiccan and Speed','Her sons came back, reborn as the young heroes Wiccan and Speed.','comics'],
+['Flying from Westview','When the Hex fell she left the town in the air, toward the study of the Darkhold.','MCU, unverified'],
+['Three Words','In House of M three words stripped about 99% of mutants of their powers. Pentecost gave tongues of fire to many; this took the gift from almost everyone.','comics, inverse'],
+['Carried to Genosha','After Disassembled, Magneto carried her to Genosha, out of reach while the heroes debated what to do.','comics'],
+['The Witch Enthroned by Her Fans','Her cult ran from fan shrines to the mainstream success of WandaVision. Fans still argue about the Darkhold and the retcons.','reception']]]},
+
+{ id:'claire', from:'Heroes', name:'Claire Bennet', book:'The Book of the Girl Who Cannot Die', epithet:'Who wanted to be ordinary, and kept choosing to help', c:['#1f6f8b','#f5d98a'], sigil:'spark', extra:true,
+about:'From NBC’s Heroes, which ran from 2006 to 2010. A Texas cheerleader whose body heals from any injury, though she still feels the pain. This is fiction. These beads stay with the character: a girl who wanted to be ordinary and kept choosing to help.',
+sets:[[
+['Save the Cheerleader','A messenger from the future told someone else to save the cheerleader, and the world with her.','TV'],
+['The Secret Kept from Friends','She went on being a friend, a girlfriend and a daughter, hiding what she was. Love went out to others anyway.','TV, arc-level fit'],
+['The Girl from Texas','She arrived as an ordinary-looking girl in a small Texas town, and became one of the show’s first faces.','TV'],
+['Noah Bennet’s Daughter','She was the adopted daughter of a man in a secret organisation, placed in a house bound to a hidden power.','TV, unverified'],
+['Finding Her Birth Parents','She searched for the parents who gave her life, and found the family she already had.','TV, unverified']],[
+['The Camcorder Log','In the pilot she filmed numbered tests of what her body could survive, and learned what she was.','TV'],
+['The Burning Wreck','Early on she went into a fire to pull a stranger out, and risked being seen doing it.','TV, unverified'],
+['Act Locally','Her slogan became one of the defining lines of the 2000s: save the one in front of you.','TV, reception'],
+['On Camera, Before the World','At the end of the series she showed her powers openly to the world.','TV finale'],
+['The Healing Blood','Later in the series her blood could heal others, and her gift became something given away.','TV, unverified']],[
+['Sylar Is Coming','A killer who took powers from his victims wanted hers, and the season built toward the night he found her.','TV'],
+['The Pain That Stays','Her wounds closed in seconds, but she felt every one. Healing did not spare her the suffering.','TV'],
+['The Girl Who Can’t Belong','She hid her impossibility from her boyfriend and her parents, and lived with the loneliness of being a marvel at a party.','TV'],
+['Just a Girl with Powers','She carried the double life season after season, and stayed a highlight when the show got bogged down in its own mythology.','TV, reception'],
+['Still','In the series she was struck down and lay still, held in death by a wound that could not heal while the object remained.','TV, unverified']],[
+['She Wakes','When the object was removed, she woke, like the maiden who goes down to death and comes back.','TV, unverified'],
+['Absent from the Reboot','She did not appear in the 2015 reboot, and the character left the story while the story went on.','reception'],
+['Lunch-Break Mania','Coworkers watched it on their lunch breaks, and fans built a whole web of their own around the show.','reception'],
+['Back on Streaming','The whole story was returned to streaming, so new viewers could find her.','reception'],
+['The Character Who Lives On','Tribute essays now remember her as the moral centre of her show, and she is crowned in the memory of those who grew up with her.','reception']]]},
+
+{ id:'elric', from:'Fullmetal Alchemist', name:'The Elric Brothers', book:'The Book of Equivalent Exchange', epithet:'Who paid for a mother, and gave away their own bodies to get one back', c:['#8a6a1f','#f1e3b0'], sigil:'circle', extra:true,
+about:'From Fullmetal Alchemist, by Hiromu Arakawa. Edward and Alphonse Elric tried to bring their mother back and paid the price. Their world draws on Hermetic alchemy and Nicolas Flamel. These beads follow the manga and Brotherhood; the 2003 anime is marked as a variant. This is fiction.',
+sets:[[
+['Alchemy in Their Father’s Books','Small boys in Resembool found their absent father’s alchemy books, and made their first small transmutations.','manga, unverified'],
+['Winry and the Rockbells','Their neighbours across the hill mended them. Winry later built Ed’s automail.','manga, arc-level fit'],
+['A Soul Bound in Armour','On the night of the failed resurrection Ed gave his arm to pull his brother’s soul back, and bound it into a suit of armour.','manga, Brotherhood'],
+['The Fullmetal Alchemist','Ed was presented to the military and given the title Fullmetal, for access to what they knew.','manga'],
+['Burning the House, Seeking the Stone','They burned their home so they could not turn back, and set out to find the Philosopher’s Stone.','manga']],[
+['Seeing Truth','At the Gate, Truth showed Ed the information of the universe. Afterwards he could transmute with a clap.','manga'],
+['The False Prophet of Lior','In a desert town a priest worked miracles with a fake stone, and Ed’s first act of power unmasked it, the reverse of Cana.','manga, unverified'],
+['Equivalent Exchange','Their creed: to gain something, something of equal value must be given.','manga'],
+['The Stone Is Made of People','The Stone was revealed to be made of human souls. The brothers refused to use it.','manga, Brotherhood'],
+['The Crucified Serpent on Ed’s Coat','The Flamel emblem on Ed’s coat shows a serpent on a cross, a sign lifted up for others to look to.','manga, history']],[
+['The Forbidden Resurrection','They tried to transmute their dead mother back to life. Ed lost a leg and Al lost his whole body.','manga, Brotherhood, 2003 anime'],
+['Automail Surgery','Ed’s lost limbs were replaced with steel in a painful surgery. Steel took the place of flesh.','manga'],
+['“Were You Ever Real?”','A soul-bound killer mocked Al, suggesting his memories, and so his very self, might have been made up. Doubt became his crown of thorns.','manga, unverified'],
+['The Body That Cannot Feel','For years Al lived in armour that could not eat, sleep or feel.','manga'],
+['Al Gives Himself for Ed’s Arm','In the final battle Al traded his own soul to restore Ed’s arm, and the armour fell empty.','manga, Brotherhood']],[
+['The Final Exchange','Ed paid Truth with his own Gate, giving up alchemy for good, and brought Al back whole.','manga, Brotherhood'],
+['East to Xing, West Across the Sea','The brothers parted to learn more, and each carried what they learned out into the world.','manga epilogue'],
+['Equivalent Exchange, Rewritten','The law they lived by was fulfilled as giving rather than trading.','manga finale'],
+['Ed and Winry’s Family','Ed married Winry and they had two children, so the brothers were kept in an ordinary life.','manga epilogue, variant'],
+['First in Every Poll','Ed came first in every reader poll, and their cult has lasted from early fan communities to shrines still kept today.','reception']]]}
 ];
 
 export const SETS = [
