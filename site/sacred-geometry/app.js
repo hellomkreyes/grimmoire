@@ -128,6 +128,14 @@
   if (!Sound.available) { $('sound').hidden = $('quiet').hidden = true; $('begin').textContent = 'Begin'; }
   $('home').onclick = () => setOpening(true);
   $('again').onclick = () => { T = 0; Sound.play(fig.id); };
+  // the shared hum under every shape: play its fullest chord, lit while it sounds
+  const humBtn = $('hum-btn');
+  if (!Sound.available) humBtn.hidden = true;
+  humBtn.onclick = () => {
+    const secs = Sound.taste(NOTES.hum.tones[2][1]);
+    humBtn.setAttribute('aria-pressed', 'true'); clearTimeout(humBtn.timer);
+    humBtn.timer = setTimeout(() => humBtn.setAttribute('aria-pressed', 'false'), secs * 1000);
+  };
   calm.addEventListener('change', e => setMoving(!e.matches));
   const fromHash = () => FIGURES.find(f => '#' + f.id === location.hash);
   addEventListener('hashchange', () => { const f = fromHash(); if (!f) return; if (opening) next = f; else if (f !== fig) choose(f, true); });
@@ -162,7 +170,7 @@
       c.strokeStyle = fig.pal[Math.max(0, Math.min(3, Math.round(o[3] * 3)))]; c.globalAlpha = Math.min(1, g.a);
       c.lineWidth = g.size ? g.size(i) : g.w; c.stroke();
     }
-    for (const b of [...pauseBtns, $('again')]) b.hidden = true;
+    for (const b of [...pauseBtns, $('again'), $('hum-btn')]) b.hidden = true;
   }
 
   // a link to one shape still opens with the intro, then goes to that shape
