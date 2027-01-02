@@ -78,6 +78,11 @@ nav { background: #07060fd9; }
 li button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #1a1020; }
 
 button svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#kin { margin-top: 10px; }
+#kin[hidden] { display: none; }
+#kin p { margin: 0 0 8px; color: var(--soft); font-size: 15px; }
+#grow { display: inline-flex; align-items: center; gap: 8px; background: #2a2050; border-color: var(--gold); }
+@media (hover: hover) { #grow:hover { background: #3a2e68; } }
 #tools { display: flex; flex-wrap: wrap; gap: 8px; }
 #hum-btn[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #1a1020; }
 #tools button, #all { display: inline-flex; align-items: center; gap: 8px; }
@@ -122,7 +127,7 @@ h3, summary { font: 400 22px/1.2 Bellefair, "Palatino Linotype", Palatino, Georg
   #text { margin: 14px 0 0; }
   /* let the art rise behind the title so the words and bar still fit */
   header { z-index: 1; }
-  main { grid-template-rows: minmax(270px, 1fr) auto; margin-top: -40px; }
+  main { grid-template-rows: minmax(230px, 1fr) auto; margin-top: -40px; }
   #words { padding-bottom: 12px; }
   #tools { position: absolute; top: 27px; right: max(20px, 3vw); flex-wrap: nowrap; }
   /* drawn at 36px, still a 44px target for a thumb */

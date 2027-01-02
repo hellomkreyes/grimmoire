@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sacred Geometry</title>
-<meta name="description" content="Eleven sacred shapes, from the Flower of Life to the Rose of Venus, painted in living light. Each one breathes, turns and plays the music hidden in its own numbers.">
+<meta name="description" content="Sixteen sacred shapes, from the Flower of Life to the Rose of Venus, painted in living light. Each one breathes, turns and plays the music hidden in its own numbers.">
 <link rel="canonical" href="https://grim.chibimuere.com/sacred-geometry/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0d0a1c">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://grim.chibimuere.com/sacred-geometry/">
 <meta property="og:title" content="Sacred Geometry">
-<meta property="og:description" content="Eleven sacred shapes, from the Flower of Life to the Rose of Venus, painted in living light. Each one breathes, turns and plays the music hidden in its own numbers.">
+<meta property="og:description" content="Sixteen sacred shapes, from the Flower of Life to the Rose of Venus, painted in living light. Each one breathes, turns and plays the music hidden in its own numbers.">
 <meta property="og:image" content="https://grim.chibimuere.com/sacred-geometry/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -47,6 +47,10 @@
   <section id="words">
     <div aria-live="polite">
       <h2 id="name" tabindex="-1"></h2>
+      <div id="kin">
+        <p id="step"></p>
+        <button id="grow" type="button" aria-describedby="step"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
       <p id="text"></p>
     </div>
     <div id="tools">
@@ -83,6 +87,11 @@
   <details id="made">
     <summary>Scored by AI, played by your browser</summary>
     <p>There are no recordings here. Claude, an AI, turned the numbers behind each shape into a score made of code, and your browser performs it live, as both the painter and the orchestra.</p>
+  </details>
+  <details id="healing">
+    <summary></summary>
+    <p id="healing-text"></p>
+    <div id="healing-tones" class="tones" role="group" aria-label="Tap to hear"></div>
   </details>
   <details id="hum">
     <summary></summary>

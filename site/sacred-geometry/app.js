@@ -47,6 +47,7 @@
   }
   function choose(f, scroll) {
     fig = f;
+    kin(f);
     $('name').textContent = f.name; $('text').textContent = f.text;
     stage.setAttribute('aria-label', `${f.name}. ${f.look}`);
     for (const b of list.querySelectorAll('button')) {
@@ -57,6 +58,16 @@
     $('mini').replaceChildren(glyph(f));
     try { history.replaceState(null, '', '#' + f.id); } catch {}
     show();
+  }
+  // where this shape sits in the family tree, and the button that grows it into the next
+  const tree = FIGURES.tree, byId = id => FIGURES.find(f => f.id === id);
+  function kin(f) {
+    const i = tree.findIndex(([id]) => id === f.id); $('kin').hidden = i < 0;
+    if (i < 0) return;
+    const last = i === tree.length - 1, to = byId(tree[(i + 1) % tree.length][0]);
+    $('step').textContent = `Family tree, ${i + 1} of ${tree.length}. ${tree[i][1]}`;
+    $('grow').firstElementChild.textContent = `${last ? 'Start again' : 'Grow'}: ${to.name}`;
+    $('grow').onclick = () => choose(to, true);
   }
   function show() { Sound.play(fig.id); if (light) { light.figure(fig); T = 0; if (!moving) settle(); } else plain(); }
 
@@ -73,7 +84,7 @@
     const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), o = [0, 0, 0, 0]; let d = '';
     for (const k of f.glyph || [0]) {
       const g = f.groups[k], skip = Math.max(1, Math.round(g.n / 24)), segs = Math.min(g.segs, 260);
-      for (let i = 0; i < g.n; i += g.n === 78 ? 1 : skip) for (let j = 0; j <= segs; j++) {
+      for (let i = 0; i < g.n; i += g.n === 78 || g.whole ? 1 : skip) for (let j = 0; j <= segs; j++) {
         g.f(i, j / segs, 0, o); d += (j ? 'L' : 'M') + (o[0] * 46).toFixed(1) + ' ' + (-o[1] * 46).toFixed(1);
       }
     }
@@ -104,6 +115,7 @@
       return b;
     }));
   }
+  const heal = NOTES.healing; $('healing').firstElementChild.textContent = heal.title; $('healing-text').textContent = heal.text; tones($('healing-tones'), heal.tones);
   const h = NOTES.hum; $('hum').firstElementChild.textContent = h.title; tones($('hum-tones'), h.tones);
   $('hum-text').textContent = h.text;
   $('about').onclick = () => {

@@ -34,15 +34,30 @@ const Sound = (() => {
     '': { once: [[.3, step(5), .13, 6, 0], [4, step(0), .13, 6, 0], ...range(6, i => [5.6 + i * .8, step(1 + i), .09, 4, sway(i)]), ...range(12, i => [10.5 + i * .45, step(6 + i % 7), .05, 3.5, sway(i)])],
       from: 19, len: 9, round: n => range(5, i => [i * 1.8, flowerNote(Math.floor(dice(n * 9 + i) * 19)), .06, 4, sway(n + i)]) },
 
+    // one note, then its fifth
+    circle: { from: .5, len: 20, round: () => [[0, EARTH * 2, .11, 13, 0, 'hum'], [10, EARTH * 3, .055, 10, 0, 'hum']] },
+
+    // three notes handing round the knot
+    triquetra: { from: 1, len: 12, round: n => [0, 2, 3].map((s, i) => [i * 4, step(s + (n % 2 ? 5 : 0)), .09, 6, [-.6, 0, .6][(i + n) % 3]]) },
+
+    // seven you can see, and a soft eighth
+    egg: { from: 1.2, len: 14, round: () => range(8, i => [i * 1.5, step(i), i < 7 ? .08 : .035, 4, sway(i)]) },
+
+    // thirteen plucks, the middle first
+    fruit: { from: 1, len: 14, round: () => range(13, i => [i * .8, step(i), .06, 2.4, sway(i), 'pluck']) },
+
+    // five solids, fewest faces first
+    solids: { from: 1, len: 20, round: () => range(5, i => [i * 4, step(i), .08, 7, sway(i)]) },
+
     // thirteen beats of Venus against eight of Earth. They part and meet again every round.
-    rose: { from: .5, len: 17.47, round: () => [
-      ...range(8, i => [i * 17.47 / 8, EARTH * 2, i ? .075 : .13, 3, -.45]),
-      ...range(13, i => [i * 17.47 / 13, VENUS * 2, i ? .06 : .11, 2.4, .45]),
-      ...range(5, i => [(i + .5) * 17.47 / 5, step(7 + i), .03, 5, 0]) ] },
+    rose: { from: .5, len: 20, round: () => [
+      ...range(8, i => [i * 20 / 8, EARTH * 2, i ? .075 : .13, 3, -.45]),
+      ...range(13, i => [i * 20 / 13, VENUS * 2, i ? .06 : .11, 2.4, .45]),
+      ...range(5, i => [(i + .5) * 20 / 5, step(7 + i), .03, 5, 0]) ] },
 
     // one held note on each side, and a third where they overlap
-    vesica: { from: .5, len: 17.47, round: () => [
-      [0, EARTH * 2, .1, 11, -.8, 'hum'], [5.8, EARTH * 3, .085, 11, .8, 'hum'], [7.2, EARTH * 5, .04, 7, 0, 'hum'], [7.2, EARTH * 4, .07, 6, 0]] },
+    vesica: { from: .5, len: 20, round: () => [
+      [0, EARTH * 2, .1, 12.6, -.8, 'hum'], [6.6, EARTH * 3, .085, 12.6, .8, 'hum'], [8.2, EARTH * 5, .04, 8, 0, 'hum'], [8.2, EARTH * 4, .07, 7, 0]] },
 
     // seven notes, one as each circle closes
     seed: { once: range(7, i => [2.2 + i * .667, step(i), .11, 5, sway(i)]),
@@ -72,7 +87,7 @@ const Sound = (() => {
       return [...up, ...up.slice(0, 5).map(([, f, v], i) => [9.6 + [0, 2, 3.2, 4, 4.5][i], up[4 - i][1], up[4 - i][2] * .7, 4, -sway(i)])]; } },
 
     // two swirls closing in, faster and faster, on one quiet note
-    vortex: { from: .6, len: 17.47, wind: .05, round: () => { const at = i => 10 * (1 - .82 ** i) / (1 - .82 ** 15);
+    vortex: { from: .6, len: 20, wind: .05, round: () => { const at = i => 10 * (1 - .82 ** i) / (1 - .82 ** 15);
       return [...range(15, i => [at(i), step(13 - (i * 8 / 14 | 0)), .05, 1.8, Math.sin(i * 1.1) * .8]), ...range(15, i => [at(i) + .12, step(i * 5 / 14 | 0), .06, 1.8, -Math.sin(i * 1.1) * .8]), [10.9, step(5), .14, 7, 0]]; } },
 
     // one chord, every voice sharing the same root and breathing at its own pace
@@ -81,28 +96,29 @@ const Sound = (() => {
 
   function build(ctx) {
     const out = ctx.createGain(), room = ctx.createConvolver(), wet = ctx.createGain(), squash = ctx.createDynamicsCompressor();
-    const len = ctx.sampleRate * 4.5 | 0, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    const len = ctx.sampleRate * 3.2 | 0, ir = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let low = 0; for (let i = 0; i < len; i++) { const k = i / len; low += (Math.random() * 2 - 1 - low) * (.55 - .45 * k); d[i] = low * (1 - k) ** 2.6 * Math.min(1, i / 600); } }
-    room.buffer = ir; wet.gain.value = .85;
+    room.buffer = ir; wet.gain.value = .55;
+    const soft = ctx.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 3200; soft.Q.value = .5;   // takes the glare off the top
     squash.threshold.value = -16; squash.ratio.value = 4; squash.attack.value = .01; squash.release.value = .3;
-    out.connect(squash); out.connect(room); room.connect(wet); wet.connect(squash); squash.connect(ctx.destination);
+    out.connect(soft); soft.connect(squash); soft.connect(room); room.connect(wet); wet.connect(squash); squash.connect(ctx.destination);
     const music = ctx.createGain(); music.connect(out);              // hum and pieces; tapped tones go round it
 
     const osc = (f, type, to, t) => { const o = ctx.createOscillator(); o.type = type; o.frequency.value = f; o.connect(to); o.start(t); return o; };
     const wave = (param, base, depth, rate, t) => { param.value = base; const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = rate; g.gain.value = depth; o.connect(g); g.connect(param); o.start(t); return o; };
 
-    // the hum under everything, breathing at the same pace as the picture (one breath in 8.7 seconds)
+    // the hum under everything, breathing at the same pace as the picture (one breath in 10 seconds)
     const now = ctx.currentTime, hum = ctx.createGain(); hum.connect(music);
     hum.gain.setValueAtTime(0, now); hum.gain.linearRampToValueAtTime(1, now + 5);
-    [[.5, .05], [1, .06], [1.003, .04], [1.5, .022], [2, .02], [3.004, .008]].forEach(([k, v], i) => {
-      const g = ctx.createGain(); g.connect(hum); osc(EARTH * k, 'sine', g, now); wave(g.gain, v, v * .45, .1146 + i * .007, now); });
+    [[.5, .05], [1, .06], [1.0015, .04], [1.5, .022], [2, .02], [3.004, .008]].forEach(([k, v], i) => {
+      const g = ctx.createGain(); g.connect(hum); osc(EARTH * k, 'sine', g, now); wave(g.gain, v, v * .45, .1 + i * .006, now); });
 
     function note(bus, t, f, vol, dur, pan, kind) {
       const g = ctx.createGain(), p = ctx.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(bus);
-      const rise = kind === 'hum' ? dur * .45 : kind === 'pluck' ? .004 : .018;
+      const rise = kind === 'hum' ? dur * .45 : kind === 'pluck' ? .012 : .07;
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + rise);
       if (kind === 'hum') g.gain.linearRampToValueAtTime(0, t + dur); else g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-      const parts = kind === 'pluck' ? [[1, 1, 'triangle'], [2, .25, 'sine']] : kind === 'hum' ? [[1, 1, 'sine'], [1.004, .6, 'sine'], [2, .2, 'sine']] : [[1, 1, 'sine'], [2.002, .28, 'sine'], [3.01, .09, 'sine']];
+      const parts = kind === 'pluck' ? [[1, 1, 'triangle'], [2, .25, 'sine']] : kind === 'hum' ? [[1, 1, 'sine'], [1.0015, .6, 'sine'], [2, .2, 'sine']] : [[1, 1, 'sine'], [2.001, .22, 'sine'], [3, .05, 'sine']];
       parts.forEach(([k, v, type], i) => { const q = ctx.createGain(); q.gain.setValueAtTime(v, t); if (i && kind !== 'hum') q.gain.exponentialRampToValueAtTime(v * .02, t + dur * .5); q.connect(g); const o = osc(f * k, type, q, t); o.stop(t + dur + .05); if (!i) o.onended = () => p.disconnect(); });
     }
 
@@ -122,7 +138,7 @@ const Sound = (() => {
           const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), b = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), d = b.getChannelData(0);
           for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
           s.buffer = b; s.loop = true; f.type = 'bandpass'; f.Q.value = 3; s.connect(f); f.connect(g); g.connect(bus); s.start(t);
-          held.push(s, wave(f.frequency, 620, 380, 1 / 8.73, t), wave(g.gain, p.wind, p.wind * .6, 1 / 17.47, t));
+          held.push(s, wave(f.frequency, 620, 380, 1 / 10, t), wave(g.gain, p.wind, p.wind * .6, 1 / 20, t));
         }
         if (p.rise) for (const [k, v] of p.rise) for (let i = 0; i < 6; i++) { const g = ctx.createGain(); g.gain.value = 0; g.connect(bus); const o = osc(EARTH / 2 * k, 'sine', g, t); held.push(o); cur.slides.push({ o, g, k, v, i, at: 0 }); }
       },
