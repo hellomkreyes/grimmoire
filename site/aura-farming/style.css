@@ -1,0 +1,93 @@
+@font-face{font-family:"New Rocker";font-weight:400;font-display:swap;src:url(fonts/new-rocker-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Grenze Gotisch";font-weight:700;font-display:swap;src:url(fonts/grenze-gotisch-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0c0518;--panel:#170a2b;--ink:#f3ecff;--soft:#d5c3f5;--pink:#ff8fd8;--mint:#9be8d0;--line:#8f63e0;--body:"Atkinson Hyperlegible",Verdana,sans-serif;--title:"New Rocker",Georgia,serif;--heading:"Grenze Gotisch",Georgia,serif}
+/* layout: figure beside the lesson on wide screens; on phones the figure fills the screen and the words float over it, one short beat at a time */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px}
+h1{font:400 30px/1.1 var(--title)}
+button,a.btn{font:700 16px/1.2 var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);min-height:46px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:hover,a.btn:hover{background:#34176a}
+button:focus-visible,a:focus-visible,input:focus-visible,h2:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+[hidden]{display:none!important}
+button[disabled]{opacity:.55;cursor:default}
+.main,button.main,a.btn.main{background:var(--pink);border-color:#fff;color:#1b0833}
+button.main:hover,a.btn.main:hover{background:#ffb8e6}
+main{flex:1;min-height:0;display:flex}
+#stage{position:relative;flex:1.3;min-width:0;min-height:0;touch-action:none;cursor:grab}
+canvas#c{display:block;width:100%;height:100%;transition:opacity 1.2s}
+#stage.shut canvas{opacity:.07}
+#cap{position:absolute;left:16px;right:16px;bottom:6px;text-align:center;pointer-events:none;color:var(--mint);font-weight:700;text-shadow:0 0 6px var(--bg),0 0 6px var(--bg),0 0 12px var(--bg)}
+#sheet{flex:1;min-width:0;min-height:0;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:clamp(16px,2.5vw,32px)}
+#body{max-width:62ch;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h2{font:700 36px/1.05 var(--heading);color:var(--pink);text-wrap:balance}
+#sheet .k{font:700 17px/1.3 var(--body);color:var(--mint)}
+p+p{margin-top:10px}.k+p{margin-top:0}
+.fine{color:var(--soft);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--pink)}
+label{font-weight:700;display:block}
+.card{border-left:4px solid var(--c,var(--line));background:var(--bg);padding:10px 12px}
+.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.signs button{font-weight:400}
+.signs button[aria-pressed=true]{background:var(--mint);color:#06261c;border-color:#fff;font-weight:700}
+.signs button[aria-pressed=true]::before{content:"\2713\00a0"}
+progress{width:100%;height:16px;accent-color:var(--mint)}
+#quiz,#play,.beat{display:flex;flex-direction:column;gap:12px}
+.quiz{border:0;border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.quiz legend{float:left;font:700 19px/1.35 var(--body);color:var(--mint);margin-bottom:10px;text-wrap:balance}
+.quiz button{justify-content:flex-start;text-align:left;width:100%}
+.quiz .right{background:var(--mint);color:#06261c;border-color:#fff;opacity:1}
+.quiz .right::before{content:"\2713\00a0"}
+.quiz .wrong::before{content:"\2717\00a0"}
+.lotus{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;list-style:none}
+.lotus button{width:100%;justify-content:flex-start;gap:10px;text-align:left}
+.lotus i{flex:none;width:16px;height:16px;border-radius:50%;border:3px solid var(--c)}
+.lotus .lit i{background:var(--c);box-shadow:0 0 10px var(--c)}
+.lotus button[aria-current=true]{background:#34176a;border-color:#fff}
+#door{position:absolute;right:16px;top:8px;background:var(--pink);border-color:#fff;color:#1b0833}
+nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;border-left:1px solid var(--line);font-size:13px;min-height:56px;padding:4px 2px;flex-direction:column;gap:3px}
+nav button:first-child{border-left:0}
+nav button[aria-current=page]{background:var(--ink);color:#1b0833}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:5;opacity:.45}
+nav button[aria-disabled=true]{color:var(--soft)}
+nav .got svg{opacity:1;stroke:var(--mint)}
+nav button[aria-current=page].got svg{stroke:#0b6b4d}
+.cover header,.cover nav,.cover #sheet,.cover #cap,.cover #door,body:not(.cover) #cover{display:none}
+.cover #stage{flex:1;cursor:default}
+#cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:max(28px,5vh) 20px max(28px,6vh)}
+#cover h1{font-size:clamp(60px,19vw,150px);line-height:.82;max-width:7em;text-wrap:balance;text-shadow:0 0 14px var(--bg),0 0 14px var(--bg),0 0 30px var(--bg)}
+#cover p{font-size:20px;font-weight:700;margin-bottom:16px;text-wrap:balance;text-shadow:0 0 8px var(--bg),0 0 8px var(--bg),0 0 16px var(--bg)}
+#cover button{min-height:54px;padding:10px 26px;font-size:18px}
+@media(min-width:860px){#cover h1{max-width:none}}
+@media(max-height:480px){#cover h1{font-size:56px;max-width:none}#cover{padding:14px 20px}}
+@media(prefers-reduced-motion:no-preference){.opened #sheet,.opened nav,.opened header{animation:rise .9s ease-out both}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:374px){nav button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){canvas#c{transition:none}}
+
+.beat:focus{outline:0}
+#steps{justify-content:space-between}
+#steps .dots{display:flex;gap:7px}#steps .dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--soft)}#steps .dots i.on{background:var(--pink);border-color:var(--pink)}
+/* phones: no panel. Same query as PHONE in app.js */
+@media(max-width:859px) and (orientation:portrait),(max-width:520px){
+  body:not(.cover) #stage{position:fixed;inset:0;z-index:0}
+  #stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--floor,0px) + 46px);pointer-events:none;background:linear-gradient(#0c051800,#0c0518d6 70px,#0c0518ea)}.cover #stage::after{display:none}
+  #cap{z-index:1;bottom:calc(var(--floor,0px) + 2px)}#door{z-index:1;top:66px}
+  header,nav{position:relative;z-index:2}main{position:relative;z-index:1;pointer-events:none}main>*{pointer-events:auto}
+  #sheet{position:absolute;z-index:1;left:0;right:0;bottom:0;max-height:max(55%,calc(100% - 130px));background:none;border:0;padding:14px 18px 8px;font-size:16px;line-height:1.42;text-shadow:0 1px 3px var(--bg),0 0 10px var(--bg);-webkit-mask:linear-gradient(#0000,#000 14px);mask:linear-gradient(#0000,#000 14px)}
+  #sheet button,#sheet a.btn{text-shadow:none}
+  #body,.beat,#quiz,#play{gap:10px}.beat[hidden]{display:none}h2{font-size:32px}
+  #sheet .card{background:none;padding:2px 0 2px 12px}
+  .won [data-a]:not(.right){display:none}.quiz{border:0;padding:0;gap:8px}.quiz legend{margin-bottom:4px}
+  .lotus{display:flex;justify-content:space-between;gap:4px}.lotus li{flex:1}.lotus button{padding:0;justify-content:center;min-height:46px;position:relative}.lotus i{width:22px;height:22px}.lotus b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .done .fine{display:none}progress{height:12px}
+  .signs{gap:6px;grid-template-columns:1fr 1fr}.signs button{font-size:15px;min-height:44px;padding:4px 6px}
+  nav{border:0;padding:0 6px max(6px,env(safe-area-inset-bottom));gap:2px}nav button{background:none;border:0;border-radius:12px;min-height:54px}
+}
+/* short phones: a touch tighter, so a beat still fits */
+@media(max-width:859px) and (orientation:portrait) and (max-height:670px){#sheet{font-size:15px;line-height:1.36;max-height:calc(100% - 96px);padding-top:10px}#body,.beat,#quiz,#play{gap:7px}p+p{margin-top:7px}h2{font-size:28px}#sheet .fine{font-size:14px}.quiz legend{font-size:17px}#sheet button,#sheet a.btn,.signs button,.lotus button{min-height:40px}input[type=range]{min-height:32px}}
