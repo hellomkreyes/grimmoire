@@ -65,7 +65,21 @@
       <ul id="hexes"></ul>
       <div id="backroom" hidden>
         <button class="br" id="b200" type="button"><b>200</b>Back to the circle</button>
-        <div class="br" id="b404"><b>404</b>The Backrooms<br />Not open yet</div>
+        <button class="br" id="b404" type="button" aria-haspopup="dialog" aria-controls="nf"><b>404</b>The Backrooms<br />Page not found</button>
+      </div>
+      <div id="nf" role="dialog" aria-modal="true" aria-labelledby="nf-t" aria-describedby="nf-d" hidden>
+        <div class="nf-box">
+          <p class="nf-code" aria-hidden="true">404</p>
+          <h2 id="nf-t">This page cannot be found</h2>
+          <p id="nf-d">
+            The spell you were looking for has slipped through a crack in the binary. Nothing is missing from the
+            Grimmoire itself. Choose a way back, or go a little further in.
+          </p>
+          <div class="nf-row">
+            <button class="nf-btn" id="nf-lobby" type="button">Return to the Grimmoire lobby</button>
+            <button class="nf-btn ghost" id="nf-ex" type="button">Explore the 404 backrooms</button>
+          </div>
+        </div>
       </div>
       <button class="turn" id="tl" type="button" aria-label="Turn left">&lt;</button>
       <p id="hint"><span>Drag to look around</span></p>

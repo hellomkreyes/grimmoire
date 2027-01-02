@@ -155,6 +155,52 @@ $("#b200").onclick = () =>
     setUI();
     $("#mb").focus();
   });
+// the 404 door: a page that cannot be found, with a way back or a way further in
+const notFound = $("#nf"),
+  behind = [$("#bar"), $("#backroom"), $("#tl"), $("#tr"), $("#hint")];
+function openNF() {
+  notFound.hidden = false;
+  for (const e of behind) e.inert = true;
+  $("#nf-lobby").focus({ preventScroll: true });
+  kick();
+}
+function closeNF() {
+  notFound.hidden = true;
+  for (const e of behind) e.inert = false;
+  if (location.search.includes("lost")) history.replaceState(null, "", location.pathname);
+  kick();
+}
+$("#b404").onclick = openNF;
+$("#nf-ex").onclick = () => {
+  closeNF();
+  $("#b404").focus({ preventScroll: true });
+};
+$("#nf-lobby").onclick = () => {
+  closeNF();
+  $("#b200").click();
+};
+notFound.addEventListener("keydown", (e) => {
+  if (e.key == "Escape") $("#nf-ex").click();
+  if (e.key != "Tab") return;
+  // two buttons: Tab and Shift+Tab both move to the other one, so focus never leaves the modal
+  e.preventDefault();
+  ($("#nf-lobby") == document.activeElement ? $("#nf-ex") : $("#nf-lobby")).focus();
+});
+// a real missing page (404.html sends you here): the back room opens with the modal already up
+function lost() {
+  intro = -1;
+  gate = 0;
+  $("#gate").hidden = true;
+  $("#skip").hidden = true;
+  body.classList.remove("intro");
+  scene = "back";
+  yaw = 0;
+  pitch = -0.02;
+  aim = null;
+  vy = vp = 0;
+  setUI();
+  openNF();
+}
 
 // the opening
 const IN = 7.2;
@@ -353,7 +399,7 @@ function frame(now) {
     }
   else if (scene == "back") {
     put($("#b404"), [-0.56, 0.6, -2.55], 0, 1, R, U, Fw, f);
-    put($("#b200"), [0.56, -0.5, -2.55], 0, 1, R, U, Fw, f);
+    put($("#b200"), [1.6, -0.5, -2.55], 0, 1, R, U, Fw, f);
   }
   if (ok) {
     const base = (G, p) => {
@@ -603,7 +649,8 @@ if (!ok) {
       kick();
     });
     await Promise.race([pic, new Promise((r) => setTimeout(r, 2500))]);
-    wait();
+    if (location.search.includes("lost")) lost();
+    else wait();
   })();
   A.cv.addEventListener("webglcontextrestored", () => location.reload());
 }
