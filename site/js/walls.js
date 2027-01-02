@@ -26,22 +26,22 @@ const ART = {
 // lower row: chapters you read here (their picture is drawn in digits). upper row: websites (a window in colour) (chapters can sit there too, as [chapter, column] in HIGH)
 // chapter numbers are the sN sections in index.html. 12, "What Is a Grimoire?", is the one in front of you
 const N = 14,
-  LOW = [12, 13, 14, 15, 16, 17, 1, 2, 3, 5, 6, 7, 8, 10],
+  LOW = [12, 17, 13, 14, 15, 16, 18, 2, 5, 6, 20, 21, 0, 19],
   HIGH = [],
-  NCH = 18;
+  NCH = 21;
 // open sites first (OPEN counts them), then the ones made of static. [picture, name, address, column]
 const SITES = [
     ["readme", "The Tech Witch's README", "https://chibimuere.com/readme/", 13],
     ["moons", "Seven Moons", "https://chibimuere.com/seven-moons/", 0],
     ["mactan", "The Tide at Mactan", "https://chibimuere.com/mactan/", 1],
-    ["tala", "The Tala tree", "https://claude.ai/artifact/LwiQeG6k9RYcH8KHM9EPPt", 11],
-    ["ceromancy", "Ceromancy", "https://grim.chibimuere.com/ceromancy/", 12],
+    ["tala", "The Tala Tree", "https://claude.ai/artifact/LwiQeG6k9RYcH8KHM9EPPt", 11],
+    ["ceromancy", "Ceromancy Lessons", "https://grim.chibimuere.com/ceromancy/", 12],
     ["almanac", "The Long Night Almanac", "https://grim.chibimuere.com/almanac/", 2],
-    ["calendar", "Calendar Without Rulers", "https://chibimuere.com/calendar/", 3],
-    ["feeling", "What Feeling Consumes You", "https://chibimuere.com/exhale/", 5],
+    ["calendar", "The Anti-Greg Calendar", "https://chibimuere.com/calendar/", 3],
+    ["feeling", "Exhale", "https://chibimuere.com/exhale/", 5],
     ["babaylan", "Rediscovering the Babaylan", "https://chibimuere.com/babaylan/", 10],
     ["bible", "The Reverse Engineered Bible", "https://grim.chibimuere.com/bible/", 8],
-    ["drafts", "Save to Drafts", "https://claude.ai/artifact/MEXfpK2yH3fjGJfuCDFv5B", 7],
+    ["drafts", "Saved to Drafts", "https://claude.ai/artifact/MEXfpK2yH3fjGJfuCDFv5B", 7],
     ["salt", "Salt Séance", "https://grim.chibimuere.com/salt-beat/", 4],
     ["aura", "Aura Farming 101", "https://grim.chibimuere.com/aura-farming/", 9],
     ["geometry", "Sacred Geometry", "https://grim.chibimuere.com/sacred-geometry/", 6],
@@ -74,6 +74,8 @@ const menuRow = (ul, e) => {
   $(ul).append(li);
 };
 [...LOW.map((c, i) => [c, i, 0]), ...HIGH.map(([c, i]) => [c, i, 1])].forEach(([c, col, row]) => {
+  // a 0 is a wall still waiting for its chapter
+  if (!c) return items.push({ e: label("div", "New chapter", "Not open yet"), slot: col, ...at(col, row) });
   slots[col + row * N] = c;
   const n = $("#s" + c).dataset.n,
     e = label("button", n, "Read chapter"),
@@ -90,18 +92,9 @@ const menuRow = (ul, e) => {
   };
   menuRow("#m1", m);
 });
-// both rows of walls are full, so this chapter is opened from Contents
-const extra = document.createElement("button");
-extra.type = "button";
-extra.textContent = $("#s18").dataset.n;
-extra.onclick = () => {
-  menu(false);
-  openCh(18, $("#mb"));
-};
-menuRow("#m1", extra);
 SITES.forEach(([k, n, u, col], i) => {
   slots[N + col] = NCH + 1 + i;
-  const e = label(u ? "a" : "div", n, u ? "Visit site" : "Not open yet"),
+  const e = label(u ? "a" : "div", n, u ? (u.startsWith("https://claude.ai/") ? "Visit Claude" : "Visit site") : "Not open yet"),
     it = { e, site: k, slot: N + col, ...at(col, 1) };
   if (u) {
     e.href = u;

@@ -120,9 +120,12 @@ const opens = (b, d, h, x, n, to) => {
     openCh(to, it.e);
   };
 };
-opens("#db", "#def", "#wh", "#dc", "#dn", 13);
-opens("#hb", "#how", "#hh", "#hc", "#hn", 1);
+opens("#db", "#def", "#wh", "#dc", "#dn", 17);
+opens("#hb", "#how", "#hh", "#hc", "#hn", 13);
 $("#dq").onclick = closeCh;
+$$(".quit").forEach((b) => (b.onclick = closeCh));
+// q also shuts a full chapter that is open over the top
+$$("dialog.rd").forEach((d) => d.addEventListener("keydown", (e) => e.key == "q" && d.close()));
 // the secret at the top of the dome
 function climb() {
   look(yaw, 1.5707);
@@ -561,7 +564,7 @@ $("#tl").onclick = () => turn(-1);
 $("#tr").onclick = () => turn(1);
 addEventListener("keydown", (e) => {
   if ($("dialog[open]")) return;
-  if (e.key == "q" && scene == "ch" && ch == 12) {
+  if (e.key == "q" && scene == "ch") {
     closeCh();
     return;
   }
