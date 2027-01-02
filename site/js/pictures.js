@@ -321,6 +321,17 @@ PIC.push((g) => {
   for (let i = 0; i < 6; i++) L(g, ci(Math.sin((i * TAU) / 6) * 0.4, -Math.cos((i * TAU) / 6) * 0.4, 0.4), 0.035);
   F(g, ci(0, 0, 0.14));
 });
+// 19: A Letter to My Reader
+PIC.push((g) => {
+  L(g, "M-.8,-.5H.8V.5H-.8Z", 0.08);
+  L(g, "M-.8,-.5L0,.12L.8,-.5", 0.08);
+});
+// 20: Susstack vs Ingenuity
+PIC.push((g) => {
+  L(g, "M-.3,-.1V-.4C-.3,-.8 .3,-.8 .3,-.4V-.1", 0.09);
+  F(g, "M-.5,-.1H.5V.65H-.5Z");
+  F(g, ci(0, 0.22, 0.1), "#000");
+});
 function mask(i) {
   const c = document.createElement("canvas");
   c.width = c.height = 512;

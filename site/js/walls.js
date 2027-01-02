@@ -26,9 +26,9 @@ const ART = {
 // lower row: chapters you read here (their picture is drawn in digits). upper row: websites (a window in colour) (chapters can sit there too, as [chapter, column] in HIGH)
 // chapter numbers are the sN sections in index.html. 12, "What Is a Grimoire?", is the one in front of you
 const N = 14,
-  LOW = [12, 17, 13, 14, 15, 16, 18, 2, 5, 6],
+  LOW = [12, 17, 13, 14, 15, 16, 18, 2, 5, 6, 20, 0, 0, 19],
   HIGH = [],
-  NCH = 18;
+  NCH = 20;
 // open sites first (OPEN counts them), then the ones made of static. [picture, name, address, column]
 const SITES = [
     ["readme", "The Tech Witch's README", "https://chibimuere.com/readme/", 13],
@@ -74,6 +74,8 @@ const menuRow = (ul, e) => {
   $(ul).append(li);
 };
 [...LOW.map((c, i) => [c, i, 0]), ...HIGH.map(([c, i]) => [c, i, 1])].forEach(([c, col, row]) => {
+  // a 0 is a wall still waiting for its chapter
+  if (!c) return items.push({ e: label("div", "New chapter", "Not open yet"), slot: col, ...at(col, row) });
   slots[col + row * N] = c;
   const n = $("#s" + c).dataset.n,
     e = label("button", n, "Read chapter"),
@@ -90,8 +92,6 @@ const menuRow = (ul, e) => {
   };
   menuRow("#m1", m);
 });
-// the walls still waiting for a chapter
-for (let col = LOW.length; col < N; col++) items.push({ e: label("div", "New chapter", "Not open yet"), slot: col, ...at(col, 0) });
 SITES.forEach(([k, n, u, col], i) => {
   slots[N + col] = NCH + 1 + i;
   const e = label(u ? "a" : "div", n, u ? (u.startsWith("https://claude.ai/") ? "Visit Claude" : "Visit site") : "Not open yet"),

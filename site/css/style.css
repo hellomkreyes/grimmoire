@@ -1864,3 +1864,17 @@ html.nogl {
     display: none;
   }
 }
+/* M.K.'s own words, set apart */
+.rd .mk {
+  margin: 0.8em 0;
+  padding-left: 16px;
+  border-left: 4px solid #4d1ea6;
+  font-weight: 700;
+}
+.tv.win .so a {
+  color: inherit;
+}
+.so a {
+  display: inline-block;
+  min-height: 24px;
+}
