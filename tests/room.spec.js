@@ -137,6 +137,7 @@ test("sacred geometry opens from its own folder, explains its music and passes a
 });
 
 test("sacred geometry grows through its whole family tree", async ({ page }) => {
+  test.slow(); // eleven shapes, each painted in software on the test machine
   const problems = await open(page);
   await page.goto("/sacred-geometry/");
   await page.locator("#quiet").click();
