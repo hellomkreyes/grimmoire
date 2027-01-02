@@ -73,7 +73,7 @@ const R3 =
 FS.room =
   HD +
   R3 +
-  `uniform float rv,lit,fla,hov,gho,zap;uniform sampler2D at,ci,sl;
+  `uniform float rv,lit,fla,hov,gho,zap;uniform sampler2D at,ci,sl,tm;
 const float PI=3.14159265,FL=-.55,YT=.72,TU=6.2831853;
 float cyl(vec3 d,float r){float A=max(dot(d.xz,d.xz),1e-5),B=dot(E.xz,d.xz),C=dot(E.xz,E.xz)-r*r;return(-B+sqrt(max(0.,B*B-A*C)))/A;}
 void hx(vec2 q,out vec2 gv,out vec2 id,out float ed){vec2 r=vec2(1.,1.7320508),h=r*.5;vec2 a=mod(q,r)-h,b=mod(q-h,r)-h;gv=dot(a,a)<dot(b,b)?a:b;id=q-gv;vec2 g=abs(gv);ed=.5-max(dot(g,vec2(.5,.8660254)),g.x);}
@@ -83,10 +83,11 @@ vec3 spk(vec2 q,float rare,float sd){vec2 c=floor(q),f=fract(q)-.5;float a=h1(c+
  vec3 hue=h<.4?vec3(1.,.26,.68):h<.65?vec3(1.,.66,.16):h<.85?vec3(.52,.32,1.):vec3(.9,.8,1.);return mix(hue,vec3(1.),smoothstep(.25,.7,e))*smoothstep(0.,.16,e)*.95+hue*exp(-dot(g,g)*4.)*.55;}
 void main(){vec3 d=ray(),col=vec3(0.);float t=cyl(d,1.),y=E.y+t*d.y;
  if(y<FL){ // the magic circle, once a door, now the floor
-  t=(FL-E.y)/d.y;vec3 p=E+d*t;float r=length(p.xz)/.94,an=atan(p.x,-p.z);float bd=r>.79?0.:r>.555?1.:2.;
-  float ro=bd<.5?T*.035:bd<1.5?-T*.05:0.;float a2=an+ro;vec2 uv=vec2(sin(a2),-cos(a2))*r*.5+.5;vec2 k=r<1.02?texture2D(ci,uv).rg:vec2(0.);
-  float pr=clamp(lit*1.76-bd*.36,0.,1.01),a01=fract(an/TU+.5+bd*.33);float dr=smoothstep(pr+.002,pr-.004,a01)*step(.001,pr);float pen=exp(-abs(a01-pr)*46.)*step(.001,pr)*step(pr,.999);
-  vec3 hue=mix(vec3(.62,.34,1.),vec3(1.,.45,.86),bd<.5?.1:bd<1.5?.75:.3);col+=hue*k.g*(.42+1.5*fla)*dr+mix(hue,vec3(1.),.45+.5*fla)*k.r*dr*1.15+vec3(1.,.8,1.)*(k.r*3.+k.g)*pen;col+=vec3(.46,.30,.78)*(k.r*.62+k.g*.10)*gho*(1.-dr);
+  t=(FL-E.y)/d.y;vec3 p=E+d*t;float r=length(p.xz)/.94,an=atan(p.x,-p.z);float bd=r>.825?0.:1.;
+  // only the rim of binary turns. lit runs 0 to 1, and each stroke appears at its own moment
+  float a2=an+(bd<.5?T*.035:0.);vec2 uv=vec2(sin(a2),-cos(a2))*r*.5+.5;vec3 k=r<1.02?texture2D(ci,uv).rgb:vec3(0.);float w=texture2D(tm,uv).r;
+  float dr=smoothstep(w-.008,w,lit)*step(.002,lit);float pen=smoothstep(.028,0.,lit-w)*step(w,lit)*step(lit,.999)*step(.002,lit);
+  vec3 hue=mix(mix(vec3(.62,.34,1.),vec3(1.,.45,.86),bd<.5?.1:.3),vec3(1.,.82,.18),k.b);col+=hue*k.g*(.42+1.5*fla)*dr+mix(hue,vec3(1.),.45*(1.-.7*k.b)+.5*fla)*k.r*dr*1.15+vec3(1.,.8,1.)*(k.r*3.+k.g)*pen;col+=vec3(.46,.30,.78)*(k.r*.62+k.g*.10)*gho*(1.-dr);
   if(zap>.003)col+=(spk(p.xz*5.+3.,.30,1.)+spk(p.xz*8.5+17.,.42,2.)+spk(p.xz*15.+31.,.5,3.)*.8)*zap*smoothstep(1.12,.95,r);
   vec2 q=vec2(an/TU*120.+240.,r*17.);float g=gly(48.+bit(floor(q),240.),fract(q));col+=vec3(.42,.2,.95)*g*(.08+.10*rv)*(r>1.?1.6:.55)*max(rv,.35*dr);
   if(r>1.)col+=vec3(.55,.24,1.)*exp(-(r-1.)*9.)*(.16+.75*fla)*min(1.,lit*1.7);col+=vec3(.10,.04,.22)*rv+vec3(.16,.05,.30)*fla*exp(-r*.9);
