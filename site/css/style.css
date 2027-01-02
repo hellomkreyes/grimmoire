@@ -192,31 +192,6 @@ h2 {
     calc(var(--g) * -9px) 0 #54f3c0;
 }
 /* 1 1978 */
-#s1 .tv {
-  background: #120722;
-  border: 3px solid #5a2fa8;
-  border-radius: 26px/22px;
-  padding: clamp(18px, 4vw, 34px);
-  font:
-    clamp(20px, 2.1vw, 25px)/1.25 VT323,
-    monospace;
-  color: #d9b8ff;
-}
-#s1 .tv::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(#0000 0 3px, #0003 3px 4px);
-  pointer-events: none;
-}
-#s1 h2 {
-  font: inherit;
-  font-size: 1.45em;
-  color: #fff;
-}
-#s1 p {
-  margin-top: 0.7em;
-}
 #out {
   min-height: 6.4em;
 }
@@ -227,18 +202,6 @@ h2 {
   margin-top: 16px;
   position: relative;
   z-index: 1;
-}
-#s1 .btn {
-  font: inherit;
-  line-height: 1;
-  background: #120722;
-  color: #fff;
-  border: 2px solid #a874ff;
-  padding: 8px 14px;
-}
-#s1 .btn:hover {
-  background: #a874ff;
-  color: #120722;
 }
 /* 2 1992 */
 .win {
@@ -307,121 +270,13 @@ h2 {
   display: none;
 }
 /* 3 1998 */
-#s3 .tv {
-  background: #1b0b3f;
-  color: #fff;
-  border: 6px ridge #a783ff;
-  padding: clamp(14px, 3vw, 24px);
-  text-align: center;
-  font:
-    700 17px/1.45 "Comic Neue",
-    "Comic Sans MS",
-    cursive;
-  background-image: radial-gradient(#ffffffb0 1px, #0000 1.6px), radial-gradient(#d3b5ff90 1px, #0000 1.5px);
-  background-size:
-    71px 83px,
-    47px 59px;
-  background-position:
-    0 0,
-    23px 31px;
-}
-#s3 h2 {
-  font:
-    700 clamp(27px, 3.6vw, 40px)/1.1 "Comic Neue",
-    "Comic Sans MS",
-    cursive;
-  color: #ffb3e4;
-}
-#s3 table {
-  border-collapse: separate;
-  border-spacing: 3px;
-  width: 100%;
-  margin: 14px 0;
-  background: #8f68e8;
-  border: 3px outset #c9b2ff;
-}
-#s3 td,
-#s3 th {
-  background: #24104f;
-  padding: 9px;
-  font: inherit;
-}
-#s3 th {
-  color: #ffb3e4;
-}
-#s3 td {
-  height: 5.6em;
-}
 .ring {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
 }
-#s3 .btn {
-  background: #d9c8ff;
-  color: #24104f;
-  border: 3px outset #f4edff;
-  font: inherit;
-}
 /* 4 2004 */
-/* 5 2007 */
-#s5 .tv {
-  width: min(100%, 760px);
-  background: #08030f;
-  border: 1px solid #6b41b8;
-}
-#vid {
-  position: relative;
-  aspect-ratio: 16/10;
-  overflow: hidden;
-  background: #1a0b33;
-  font:
-    clamp(17px, 2.3vw, 25px)/1 DotGothic16,
-    sans-serif;
-}
-#vid svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-#vid span {
-  position: absolute;
-  left: 100%;
-  white-space: nowrap;
-  color: #fff;
-  text-shadow:
-    0 0 3px #000,
-    0 2px 3px #000,
-    2px 0 3px #000,
-    -2px 0 3px #000;
-  animation: fly var(--t) linear var(--d) infinite;
-}
-@keyframes fly {
-  to {
-    transform: translateX(calc(-100% - 780px));
-  }
-}
-.still #vid span,
-#vid.stop span {
-  animation-play-state: paused;
-}
-.sub {
-  padding: 14px 18px 18px;
-}
-.sub h2 {
-  font:
-    400 clamp(23px, 2.8vw, 32px)/1.15 DotGothic16,
-    sans-serif;
-  color: #fff;
-}
-.sub p {
-  margin-top: 0.5em;
-}
-.sub .btn {
-  margin-top: 12px;
-}
 /* 6 2019 */
 #s6 .tv {
   background: #150a26;
@@ -488,15 +343,6 @@ h2 {
 .x p {
   margin: 0;
 }
-.moth {
-  font:
-    22px/1.05 VT323,
-    monospace;
-  white-space: pre;
-  color: #fff;
-  background: #0c0518d0;
-  padding: 8px 12px;
-}
 .dlg {
   width: 330px;
 }
@@ -528,29 +374,6 @@ h2 {
 .dlg button:hover {
   background: #e6def4;
 }
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  max-width: 350px !important;
-}
-.badges span {
-  border: 3px outset #d9c8ff;
-  background: #3a1788;
-  color: #fff;
-  font:
-    14px/1.15 Silkscreen,
-    monospace;
-  padding: 7px 9px;
-}
-.badges span:nth-child(2) {
-  background: #ff8fd0;
-  color: #22083c;
-}
-.badges span:nth-child(3) {
-  background: #0c0518;
-  color: #9be8d0;
-}
 @keyframes bl {
   to {
     background-position:
@@ -558,13 +381,6 @@ h2 {
       -14px 8px,
       0 0;
   }
-}
-.kao {
-  font:
-    clamp(20px, 2vw, 28px)/1.3 DotGothic16,
-    sans-serif;
-  color: #fff;
-  max-width: 20vw !important;
 }
 .doge {
   top: 0;
@@ -1590,14 +1406,14 @@ html.nogl {
 .mu .tk {
   font-weight: 700;
 }
-#ml {
+.ml {
   list-style: none;
   margin: 10px 0 0;
   padding: 4px;
   background: #fff;
   border: 2px inset #b9aed0;
 }
-#ml button {
+.ml button {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -1611,24 +1427,24 @@ html.nogl {
   padding: 6px 8px;
   cursor: pointer;
 }
-#ml button:hover {
+.ml button:hover {
   background: #e6d9fb;
 }
-#ml span {
+.ml span {
   color: #4d1ea6;
   margin-right: 10px;
 }
-#ml .ok {
+.ml .ok {
   background: #4d1ea6;
   color: #fff;
 }
-#ml .ok span {
+.ml .ok span {
   color: #ffd0ee;
 }
-#ml .no {
+.ml .no {
   text-decoration: line-through;
 }
-#mr {
+.mr {
   min-height: 2.9em;
 }
 /* discernment: prove you're not just seeing Lola everywhere */
@@ -1908,7 +1724,143 @@ html.nogl {
   #cg button {
     aspect-ratio: 1.5;
   }
-  #ml button {
+  .ml button {
     font-size: 20px;
+  }
+}
+
+/* every chapter has a way out */
+.quit {
+  margin-top: 16px;
+  min-height: 44px;
+}
+.tv .quit + .quit {
+  margin-left: 10px;
+}
+@media (hover: none) {
+  .quit {
+    display: none;
+  }
+}
+.meme {
+  margin: 1.4em 0;
+  padding: 14px 16px;
+  border: 3px solid #4d1ea6;
+  background: #fff;
+  font:
+    700 20px/1.35 "Comic Neue",
+    cursive;
+}
+.meme span {
+  display: block;
+}
+/* dance in the dark */
+.dd {
+  background: #08030f;
+  border: 1px solid #6b41b8;
+  padding: clamp(18px, 3vw, 30px);
+  font-size: 18px;
+}
+.dd blockquote {
+  margin: 14px 0;
+  font:
+    700 italic clamp(24px, 3vw, 34px)/1.2 "Comic Neue",
+    cursive;
+  color: #ff9bdb;
+}
+.dd cite {
+  display: block;
+  font-size: 17px;
+  color: #e2caff;
+}
+.dd h3,
+#s6 h3,
+#s14 h3 {
+  font:
+    700 20px/1.3 "Atkinson Hyperlegible",
+    sans-serif;
+  margin-top: 1em;
+}
+.said {
+  margin: 0.5em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.said li {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid #6b41b8;
+  border-radius: 14px 14px 14px 2px;
+}
+.said b {
+  display: block;
+  color: #9be8d0;
+}
+.dd .so,
+#s6 .so {
+  margin-top: 1.2em;
+  font-size: 16px;
+  line-height: 1.9;
+}
+.dd a,
+#s6 a {
+  color: #d3b5ff;
+}
+/* relic power ladder */
+.lad {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.lad li {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+.lad b {
+  display: grid;
+  place-items: center;
+  color: #1b0833;
+}
+.lad p {
+  margin: 0 0 4px;
+}
+.lad .pl i {
+  display: block;
+  height: 10px;
+  background: linear-gradient(90deg, #8f4dff, #ff8fd8);
+  border-radius: 5px;
+}
+.lad .pl span {
+  font-weight: 700;
+  color: #ffe27a;
+}
+/* meet the clairs */
+.cl8 .body {
+  display: block;
+  width: min(100%, 220px);
+  margin: 14px auto;
+}
+#cs .num {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  border-radius: 50%;
+  background: #ff8fd8;
+  color: #24104f;
+  font-style: normal;
+  font-weight: 700;
+}
+#cs small {
+  font-size: 16px;
+  font-weight: 700;
+}
+/* the doge commentary only fits beside the card, never on top of it */
+@media (max-width: 900px) {
+  .scr .x.doge {
+    display: none;
   }
 }

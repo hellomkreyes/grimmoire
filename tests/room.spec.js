@@ -39,7 +39,7 @@ test("every chapter opens, fits and passes axe", async ({ page }) => {
   await page.locator("#mb").click();
   await axe(page, "contents");
   const names = await page.locator("#m1 button").allTextContents();
-  expect(names).toHaveLength(15);
+  expect(names).toHaveLength(10);
   for (const name of names) {
     if (!(await page.locator("#menu").isVisible())) await page.locator("#mb").click();
     await page.locator("#m1 button").filter({ hasText: name }).first().click();
@@ -75,6 +75,20 @@ test("every label stays inside its own hexagon", async ({ page }) => {
     }),
   );
   expect(out).toEqual([]);
+});
+
+test("every chapter can be quit with q or its button", async ({ page, isMobile }) => {
+  await open(page);
+  await page.locator("#mb").click();
+  await page.locator("#m1 button").filter({ hasText: "Meet the Clairs" }).click();
+  // touch screens have no q key, so they get "Back to the room" instead
+  await page.locator(isMobile ? "#back" : ".scr.on .quit").click();
+  await expect(page.locator("#stage")).toBeHidden();
+  await page.locator("#mb").click();
+  await page.locator("#m1 button").filter({ hasText: "Getting Started" }).click();
+  await expect(page.locator(".scr.on h2")).toBeFocused();
+  await page.keyboard.press("q");
+  await expect(page.locator("#stage")).toBeHidden();
 });
 
 test("open sites are real links and closed ones are not", async ({ page }) => {
