@@ -23,6 +23,7 @@ npm install && npm test   # opens every chapter on desktop and phone, with axe
 | The order of the chapters around the room | `LOW` in `site/js/walls.js` |
 | The pictures in the website hexagons | `site/img/` |
 | The Salt Séance sound pad, at `/salt-beat/` | `site/salt-beat/index.html` (one file, its font inside it) |
+| Sacred Geometry, at `/sacred-geometry/` | `site/sacred-geometry/`: words in `figures.js` and `notes.js`, music in `sound.js`, paint in `light.js` |
 | The magic circle, the hexagons and the binary | `site/js/shaders.js`, `site/js/pictures.js` |
 | How you move and look around | `site/js/room.js` |
 | The sound (all made in the browser, no files) | `site/js/sound.js` |
