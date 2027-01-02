@@ -62,11 +62,12 @@
   // where this shape sits in the family tree, and the button that grows it into the next
   const tree = FIGURES.tree, byId = id => FIGURES.find(f => f.id === id);
   function kin(f) {
-    const i = tree.findIndex(([id]) => id === f.id); $('kin').hidden = i < 0;
-    if (i < 0) return;
+    // the Rose of Venus, where the page opens, is the doorway to the tree
+    const i = tree.findIndex(([id]) => id === f.id), door = f.id === 'rose'; $('kin').hidden = i < 0 && !door;
+    if (i < 0 && !door) return;
     const last = i === tree.length - 1, to = byId(tree[(i + 1) % tree.length][0]);
-    $('step').textContent = `Family tree, ${i + 1} of ${tree.length}. ${tree[i][1]}`;
-    $('grow').firstElementChild.textContent = `${last ? 'Start again' : 'Grow'}: ${to.name}`;
+    $('step').textContent = door ? 'A family of shapes grows from one circle.' : `Family tree, ${i + 1} of ${tree.length}. ${tree[i][1]}`;
+    $('grow').firstElementChild.textContent = `${door || last ? 'Start' + (last ? ' again' : '') : 'Grow'}: ${to.name}`;
     $('grow').onclick = () => choose(to, true);
   }
   function show() { Sound.play(fig.id); if (light) { light.figure(fig); T = 0; if (!moving) settle(); } else plain(); }
@@ -186,7 +187,7 @@
   }
 
   // a link to one shape still opens with the intro, then goes to that shape
-  next = fromHash() || FIGURES[0];
+  next = fromHash() || byId('rose');
   for (const el of document.querySelectorAll('header, main, nav')) { el.inert = true; el.classList.add('away'); }
   show(); setMoving(moving);
 }
