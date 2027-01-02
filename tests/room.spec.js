@@ -39,7 +39,7 @@ test("every chapter opens, fits and passes axe", async ({ page }) => {
   await page.locator("#mb").click();
   await axe(page, "contents");
   const names = await page.locator("#m1 button").allTextContents();
-  expect(names).toHaveLength(12);
+  expect(names).toHaveLength(13);
   for (const name of names) {
     if (!(await page.locator("#menu").isVisible())) await page.locator("#mb").click();
     await page.locator("#m1 button").filter({ hasText: name }).first().click();

@@ -26,9 +26,9 @@ const ART = {
 // lower row: chapters you read here (their picture is drawn in digits). upper row: websites (a window in colour) (chapters can sit there too, as [chapter, column] in HIGH)
 // chapter numbers are the sN sections in index.html. 12, "What Is a Grimoire?", is the one in front of you
 const N = 14,
-  LOW = [12, 17, 13, 14, 15, 16, 18, 2, 5, 6, 20, 0, 0, 19],
+  LOW = [12, 17, 13, 14, 15, 16, 18, 2, 5, 6, 20, 21, 0, 19],
   HIGH = [],
-  NCH = 20;
+  NCH = 21;
 // open sites first (OPEN counts them), then the ones made of static. [picture, name, address, column]
 const SITES = [
     ["readme", "The Tech Witch's README", "https://chibimuere.com/readme/", 13],

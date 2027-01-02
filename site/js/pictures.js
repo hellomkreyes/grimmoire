@@ -332,6 +332,11 @@ PIC.push((g) => {
   F(g, "M-.5,-.1H.5V.65H-.5Z");
   F(g, ci(0, 0.22, 0.1), "#000");
 });
+// 21: Universe Release Notes, a download from above
+PIC.push((g) => {
+  F(g, "M-.16,-.85H.16V-.05H.45L0,.45L-.45,-.05H-.16Z");
+  L(g, "M-.75,.35V.75H.75V.35", 0.1);
+});
 function mask(i) {
   const c = document.createElement("canvas");
   c.width = c.height = 512;
