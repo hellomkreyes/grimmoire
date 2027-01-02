@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sacred Geometry</title>
+<meta name="description" content="Eleven sacred shapes, from the Flower of Life to the Rose of Venus, painted in living light. Each one breathes, turns and plays the music hidden in its own numbers.">
+<link rel="canonical" href="https://grim.chibimuere.com/sacred-geometry/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0a1c">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://grim.chibimuere.com/sacred-geometry/">
+<meta property="og:title" content="Sacred Geometry">
+<meta property="og:description" content="Eleven sacred shapes, from the Flower of Life to the Rose of Venus, painted in living light. Each one breathes, turns and plays the music hidden in its own numbers.">
+<meta property="og:image" content="https://grim.chibimuere.com/sacred-geometry/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Flower of Life glowing in prismatic light beside the words Sacred Geometry.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/bellefair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="light" aria-hidden="true"></canvas>
+
+<section id="intro" aria-labelledby="title">
+  <div id="sky"></div>
+  <div id="welcome">
+    <h1 id="title">Sacred Geometry</h1>
+    <p>Every shape in these pages starts the same way, with one point of light and a circle drawn around it. Keep the compass open, keep going, and you will find the universe has been doodling in its margins all along.</p>
+    <p>Drag any shape to tilt it and stir the smoke.</p>
+    <div><button id="begin" type="button">Begin with music</button><button id="quiet" type="button">Begin quietly</button><button class="pause" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" class="halt"><path d="M9 6v12M15 6v12"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="go"><path d="M8 5.5v13l10-6.5z"/></svg><span>Pause motion</span></button></div>
+    <p class="by">Made by M.K. Muere, coded with Claude. <a href="../">Enter the Grimmoire</a></p>
+  </div>
+</section>
+
+<header>
+  <h1><button id="home" type="button" aria-label="Sacred Geometry, back to the opening">Sacred Geometry</button></h1>
+  <div id="music" role="group" aria-label="Music">
+    <button id="sound" type="button" aria-label="Music" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="hush"><path d="M4 9.5v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="sing"><path d="M4 9.5v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg></button>
+    <button id="about" type="button" aria-haspopup="dialog">Music notes</button>
+  </div>
+</header>
+
+<main>
+  <div id="stage" role="img" aria-label=""></div>
+  <section id="words">
+    <div aria-live="polite">
+      <h2 id="name" tabindex="-1"></h2>
+      <p id="text"></p>
+    </div>
+    <div id="tools">
+      <button id="again" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1M4.5 4v4h4"/></svg><span>Paint it again</span></button>
+      <button id="pause" class="pause" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" class="halt"><path d="M9 6v12M15 6v12"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="go"><path d="M8 5.5v13l10-6.5z"/></svg><span>Pause motion</span></button>
+    </div>
+  </section>
+</main>
+
+<nav aria-label="Shapes">
+  <ul id="figures"></ul>
+  <div id="bar">
+    <button id="prev" type="button" aria-label="Previous shape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.500 6.500"/></svg></button>
+    <button id="all" type="button" aria-haspopup="dialog"><span id="mini"></span><span>All shapes</span></button>
+    <button id="next" type="button" aria-label="Next shape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button>
+  </div>
+</nav>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+  <div class="top"><h2 id="sheet-title">Choose a shape</h2><button id="close" type="button">Close</button></div>
+  <ul id="grid"></ul>
+</dialog>
+
+<dialog id="notes" class="sheet" aria-labelledby="notes-title">
+  <div class="top"><h2 id="notes-title">Music notes</h2><button id="notes-close" type="button">Close</button></div>
+  <h3 id="notes-shape"></h3>
+  <p id="heard"></p>
+  <div id="tones" class="tones" role="group" aria-label="Tap to hear"></div>
+  <details>
+    <summary>How it is drawn</summary>
+    <p id="drawn"></p>
+  </details>
+  <details id="made">
+    <summary>Scored by AI, played by your browser</summary>
+    <p>There are no recordings here. Claude, an AI, turned the numbers behind each shape into a score made of code, and your browser performs it live, as both the painter and the orchestra.</p>
+  </details>
+  <details id="hum">
+    <summary></summary>
+    <p id="hum-text"></p>
+    <div id="hum-tones" class="tones" role="group" aria-label="Tap to hear"></div>
+  </details>
+</dialog>
+
+<script src="figures.js"></script>
+<script src="light.js"></script>
+<script src="sound.js"></script>
+<script src="notes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

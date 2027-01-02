@@ -144,30 +144,6 @@ sets:[[
 ['Kept by Ethiopia and the East','What one church let go, others held.','living tradition'],
 ['Enthroned in Welsh Glass','In Cardigan he stands in a window, holding a scroll from his own book, for a soldier’s memory.','art']]]},
 
-{ id:'bakunawa', name:'Bakunawa', book:'The Book of Bakunawa', epithet:'Who loved the moons not wisely, but by swallowing', c:['#0f7b7a','#f3e9b5'], sigil:'eclipse',
-about:'A serpent of Visayan eclipse lore, with Bikol and Tagalog kin. The sources are few and scattered, and none says anyone prayed to it. In the Sorrowful beads the passion belongs to the moon.',
-sets:[[
-['The First Telling','In 1668 a priest wrote what the islanders said: a great snake swallows the moon, and we make noise. The name speaks of a bent python.','early record'],
-['The Turtle Sister','The islanders slew its sister the turtle; and Bakunawa in grief swallowed the moon.','variant'],
-['The Seven Moons','Bathala made seven, one for each night; and from the deep the serpent rose to gaze.','told in 1913'],
-['The Feast of Halia','In Bikol, women sang to the full moon with drums, that it might not be taken.','Bikol variant'],
-['Children Who Guard the Moon','A ring of children shields the one who is Moon from the one who is Serpent.','game, 1935']],[
-['The Serpent on the Sword','Panay sword hilts bear its head, though what the smith meant we cannot surely say.','contested'],
-['Six Moons Swallowed','One by one it took them, and the nights grew dark.','told in 1913'],
-['The Priest’s Gloss','Buyser printed the tale and read Christ in the sun and Mary in the moon. That layer is his.','colonial-era layer'],
-['Seen from the Shore','Great as two islands, gilled, red-tongued, whiskered, with ash-grey wings.','folklore collections'],
-['The First Post of the House','Its turning body tells when and which way to build.','geomancy']],[
-['The Darkening','The moon reddened, and the people waited in dread.','eclipse lore'],
-['Pots and Mortars','They beat drum and gong, pot and mortar and can, with all their might.','recorded practice'],
-['Teeth-Marks','Upon the last moon remain the marks of the bite.','variant'],
-['The Winged Curse','A young teller in Los Angeles said Bathala cursed it to stay winged forever.','oral account, 2019'],
-['Swallowed into the Deep','The moon was gone. From laho comes naglaho: to vanish without trace.','language']],[
-['“Return Our Moon!”','So cried the whole village, and the serpent gave it back.','told in 1913'],
-['Lulled to the Deep','Some say not noise but sweet music put it to sleep, and the sky was left clear.','variant'],
-['The Gift of Tongues','Laho, Láwû, naglaho: its kin-names pass from language to language.','variant'],
-['Bamboo on the Last Moon','Bathala planted bamboo to guard it; behold the dark patches.','told in 1913'],
-['Crowned in Song and Screen','Opera, television, monster films and a prize-winning song: the serpent yet lives.','modern']]]},
-
 { id:'hecate', name:'Hecate', book:'The Book of Hecate', epithet:'Keeper of crossroads, bringer of torches', c:['#3d6b46','#e8c468'], sigil:'key',
 about:'A Greek goddess, perhaps first of Caria, of thresholds, torches, ghosts and the nursing of the young. She has no birth-to-death story, so her Sorrowful beads are the sorrows she watches over.',
 sets:[[
@@ -239,6 +215,30 @@ sets:[[
 ['Odras Becomes a River','She took a woman’s bull, and turned the pursuing woman to water.','place lore'],
 ['The Paps of the Morrígan','Hills bear her name: she is kept in the land itself.','place lore'],
 ['The Great Queen','Her name means queen, and there are those who honour her today.','living reception']]]},
+
+{ id:'bakunawa', extra:true, extra:true, name:'Bakunawa', book:'The Book of Bakunawa', epithet:'Who loved the moons not wisely, but by swallowing', c:['#0f7b7a','#f3e9b5'], sigil:'eclipse',
+about:'A serpent of Visayan eclipse lore, with Bikol and Tagalog kin. The sources are few and scattered, and none says anyone prayed to it. In the Sorrowful beads the passion belongs to the moon.',
+sets:[[
+['The First Telling','In 1668 a priest wrote what the islanders said: a great snake swallows the moon, and we make noise. The name speaks of a bent python.','early record'],
+['The Turtle Sister','The islanders slew its sister the turtle; and Bakunawa in grief swallowed the moon.','variant'],
+['The Seven Moons','Bathala made seven, one for each night; and from the deep the serpent rose to gaze.','told in 1913'],
+['The Feast of Halia','In Bikol, women sang to the full moon with drums, that it might not be taken.','Bikol variant'],
+['Children Who Guard the Moon','A ring of children shields the one who is Moon from the one who is Serpent.','game, 1935']],[
+['The Serpent on the Sword','Panay sword hilts bear its head, though what the smith meant we cannot surely say.','contested'],
+['Six Moons Swallowed','One by one it took them, and the nights grew dark.','told in 1913'],
+['The Priest’s Gloss','Buyser printed the tale and read Christ in the sun and Mary in the moon. That layer is his.','colonial-era layer'],
+['Seen from the Shore','Great as two islands, gilled, red-tongued, whiskered, with ash-grey wings.','folklore collections'],
+['The First Post of the House','Its turning body tells when and which way to build.','geomancy']],[
+['The Darkening','The moon reddened, and the people waited in dread.','eclipse lore'],
+['Pots and Mortars','They beat drum and gong, pot and mortar and can, with all their might.','recorded practice'],
+['Teeth-Marks','Upon the last moon remain the marks of the bite.','variant'],
+['The Winged Curse','A young teller in Los Angeles said Bathala cursed it to stay winged forever.','oral account, 2019'],
+['Swallowed into the Deep','The moon was gone. From laho comes naglaho: to vanish without trace.','language']],[
+['“Return Our Moon!”','So cried the whole village, and the serpent gave it back.','told in 1913'],
+['Lulled to the Deep','Some say not noise but sweet music put it to sleep, and the sky was left clear.','variant'],
+['The Gift of Tongues','Laho, Láwû, naglaho: its kin-names pass from language to language.','variant'],
+['Bamboo on the Last Moon','Bathala planted bamboo to guard it; behold the dark patches.','told in 1913'],
+['Crowned in Song and Screen','Opera, television, monster films and a prize-winning song: the serpent yet lives.','modern']]]},
 
 { id:'blacklady', from:'Sailor Moon', name:'Black Lady', book:'The Apocrypha of Chibi Moon', epithet:'A small lady, lost, found and forgiven', c:['#d1548e','#2a1a3a'], sigil:'moon', extra:true,
 about:'From Sailor Moon. A child is turned into a grown queen by a demon’s lies, and is brought home. This is fiction, and it knows the old story of the lost child well.',
