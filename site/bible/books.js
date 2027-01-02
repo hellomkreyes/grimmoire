@@ -1,5 +1,29 @@
 // Retold from MK's Notion pages "Beads, Saints and Goddesses". Each entry: [title, verse, source tag].
 export const BOOKS = [
+{ id:'archangels', name:'The Archangels', book:'The Book of the Archangels', epithet:'Messengers, who knock before entering (mostly)', c:['#2f6fd0','#e8b84a'], sigil:'wings',
+about:'Michael, “Who is like God?”, and Gabriel, “God is my strength”, share these beads with Chamuel, who appears in no canon at all. Jews, Christians and Muslims each tell of them, and each in their own way.',
+sets:[[
+['Gabriel Greets Mary','And the angel came to the maiden, and she asked how this could be; and he said, Nothing is impossible with God. The Qur’an tells the scene also, of Maryam and Jibril.','scripture'],
+['Jibril and Mika’il, Named Together','In one breath the Qur’an names them both, so that none may hold one as friend and the other as foe.','scripture, commentary'],
+['The Names Are Born in Daniel','For long the angels went unnamed. Then, late after the Exile, the book of Daniel spoke: Michael, and Gabriel.','scripture'],
+['The Third Knock at Avranches','Thrice Michael told the bishop Aubert to build. At the third telling a finger found his skull, and behold, a church. The holed skull is now thought far older than the tale.','legend, contested'],
+['Chamuel, Finder of Lost Things','In these latter days arose Chamuel, angel of love, who finds thy keys and perchance thy soulmate. Scripture knoweth him not.','modern']],[
+['“Make This Man Understand”','Gabriel’s first labour was to explain to Daniel his own visions, for even prophets need a second telling.','scripture'],
+['“The Lord Rebuke You”','Michael strove with the devil over the body of Moses, yet railed not, but left the judging to God.','scripture'],
+['Brought Down to the Heart','Jibril brought the Qur’an down upon the Prophet’s heart, and the messenger became the channel of the whole message.','scripture'],
+['Camael Unmasked','Beneath the soft Chamuel stands an older Camael, stern and paired with Mars among the angels of severity. Surprise.','esoteric, contested'],
+['The Prayer to Saint Michael','From 1886 the faithful said it after every low Mass, unto the 1960s, and many say it still.','church history']],[
+['Leo Sees the Demons','It is told that the pope saw demons besiege the Church and wrote the prayer in haste. The telling was written down long after.','legend, contested'],
+['The Names Struck Out','In the year 745 a Roman synod cut back the angel cults and kept only the three of scripture. Chamuel did not make the list.','church history'],
+['The Bramble at Michaelmas','The devil, cast down, landed in a bramble; wherefore he spits yearly upon the blackberries. Pick none after the twenty-ninth of September.','folklore'],
+['Seventy Weeks','Daniel asked for rescue and received a timetable. Long is the road, saith Gabriel.','scripture'],
+['War in Heaven','Michael and his angels fought the dragon and cast it down to the earth, and its host with it.','scripture']],[
+['The Last Trumpet','The people say Gabriel shall blow the horn that wakes the dead. The canon does not say so.','folklore'],
+['The Archangel of High Places','Upon tidal rock and hilltop they built for Michael, and devotion climbed.','legend'],
+['Patron of Telecommunications','It is said that in 1951 Gabriel was given charge of every signal. Blessed be the group chat.','later tradition, unverified'],
+['The Scales of Souls','Michael is painted weighing the souls, and leading them onward.','art'],
+['Michaelmas and the Seven Lamps','Three archangels share one feast, with geese and goose fairs; the Copts count seven. The court is seated still.','custom']]]},
+
 { id:'mary', name:'The Virgin Mary', book:'The Book of Mary', epithet:'Who said yes, and then kept all these things in her heart', c:['#2b59c3','#f2e3a2'], sigil:'star',
 about:'Mary of Nazareth is a human saint, Theotokos, honoured above the saints and yet not worshipped as God is. These beads follow her own life, from Gospel, Protoevangelium of James, dogma and apparition.',
 sets:[[
@@ -96,31 +120,7 @@ sets:[[
 ['Kept in the Zohar','The mystics preserved her older tales.','Kabbalah'],
 ['Queen of the Other Side','The Zohar enthrones her beside Samael; pop culture has not stopped crowning her since.','Kabbalah, modern']]]},
 
-{ id:'archangels', extra:true, name:'The Archangels', book:'The Book of the Archangels', epithet:'Messengers, who knock before entering (mostly)', c:['#2f6fd0','#e8b84a'], sigil:'wings',
-about:'Michael, “Who is like God?”, and Gabriel, “God is my strength”, share these beads with Chamuel, who appears in no canon at all. Jews, Christians and Muslims each tell of them, and each in their own way.',
-sets:[[
-['Gabriel Greets Mary','And the angel came to the maiden, and she asked how this could be; and he said, Nothing is impossible with God. The Qur’an tells the scene also, of Maryam and Jibril.','scripture'],
-['Jibril and Mika’il, Named Together','In one breath the Qur’an names them both, so that none may hold one as friend and the other as foe.','scripture, commentary'],
-['The Names Are Born in Daniel','For long the angels went unnamed. Then, late after the Exile, the book of Daniel spoke: Michael, and Gabriel.','scripture'],
-['The Third Knock at Avranches','Thrice Michael told the bishop Aubert to build. At the third telling a finger found his skull, and behold, a church. The holed skull is now thought far older than the tale.','legend, contested'],
-['Chamuel, Finder of Lost Things','In these latter days arose Chamuel, angel of love, who finds thy keys and perchance thy soulmate. Scripture knoweth him not.','modern']],[
-['“Make This Man Understand”','Gabriel’s first labour was to explain to Daniel his own visions, for even prophets need a second telling.','scripture'],
-['“The Lord Rebuke You”','Michael strove with the devil over the body of Moses, yet railed not, but left the judging to God.','scripture'],
-['Brought Down to the Heart','Jibril brought the Qur’an down upon the Prophet’s heart, and the messenger became the channel of the whole message.','scripture'],
-['Camael Unmasked','Beneath the soft Chamuel stands an older Camael, stern and paired with Mars among the angels of severity. Surprise.','esoteric, contested'],
-['The Prayer to Saint Michael','From 1886 the faithful said it after every low Mass, unto the 1960s, and many say it still.','church history']],[
-['Leo Sees the Demons','It is told that the pope saw demons besiege the Church and wrote the prayer in haste. The telling was written down long after.','legend, contested'],
-['The Names Struck Out','In the year 745 a Roman synod cut back the angel cults and kept only the three of scripture. Chamuel did not make the list.','church history'],
-['The Bramble at Michaelmas','The devil, cast down, landed in a bramble; wherefore he spits yearly upon the blackberries. Pick none after the twenty-ninth of September.','folklore'],
-['Seventy Weeks','Daniel asked for rescue and received a timetable. Long is the road, saith Gabriel.','scripture'],
-['War in Heaven','Michael and his angels fought the dragon and cast it down to the earth, and its host with it.','scripture']],[
-['The Last Trumpet','The people say Gabriel shall blow the horn that wakes the dead. The canon does not say so.','folklore'],
-['The Archangel of High Places','Upon tidal rock and hilltop they built for Michael, and devotion climbed.','legend'],
-['Patron of Telecommunications','It is said that in 1951 Gabriel was given charge of every signal. Blessed be the group chat.','later tradition, unverified'],
-['The Scales of Souls','Michael is painted weighing the souls, and leading them onward.','art'],
-['Michaelmas and the Seven Lamps','Three archangels share one feast, with geese and goose fairs; the Copts count seven. The court is seated still.','custom']]]},
-
-{ id:'uriel', extra:true, name:'Uriel', book:'The Book of Uriel', epithet:'Fire of God, struck off the list, returned in stained glass', c:['#d9641e','#ffd36b'], sigil:'flame',
+{ id:'uriel', name:'Uriel', book:'The Book of Uriel', epithet:'Fire of God, struck off the list, returned in stained glass', c:['#d9641e','#ffd36b'], sigil:'flame',
 about:'Uriel dwells chiefly in books outside most canons: 1 Enoch, which the Ethiopian Orthodox keep as scripture, and 2 Esdras. Rome dropped his name in 745. Others never did.',
 sets:[[
 ['The Warning to Noah','An angel, likely Uriel, came to say: a flood cometh, and here is how to float.','apocrypha, variant'],
@@ -144,31 +144,7 @@ sets:[[
 ['Kept by Ethiopia and the East','What one church let go, others held.','living tradition'],
 ['Enthroned in Welsh Glass','In Cardigan he stands in a window, holding a scroll from his own book, for a soldier’s memory.','art']]]},
 
-{ id:'bakunawa', extra:true, name:'Bakunawa', book:'The Book of Bakunawa', epithet:'Who loved the moons not wisely, but by swallowing', c:['#0f7b7a','#f3e9b5'], sigil:'eclipse',
-about:'A serpent of Visayan eclipse lore, with Bikol and Tagalog kin. The sources are few and scattered, and none says anyone prayed to it. In the Sorrowful beads the passion belongs to the moon.',
-sets:[[
-['The First Telling','In 1668 a priest wrote what the islanders said: a great snake swallows the moon, and we make noise. The name speaks of a bent python.','early record'],
-['The Turtle Sister','The islanders slew its sister the turtle; and Bakunawa in grief swallowed the moon.','variant'],
-['The Seven Moons','Bathala made seven, one for each night; and from the deep the serpent rose to gaze.','told in 1913'],
-['The Feast of Halia','In Bikol, women sang to the full moon with drums, that it might not be taken.','Bikol variant'],
-['Children Who Guard the Moon','A ring of children shields the one who is Moon from the one who is Serpent.','game, 1935']],[
-['The Serpent on the Sword','Panay sword hilts bear its head, though what the smith meant we cannot surely say.','contested'],
-['Six Moons Swallowed','One by one it took them, and the nights grew dark.','told in 1913'],
-['The Priest’s Gloss','Buyser printed the tale and read Christ in the sun and Mary in the moon. That layer is his.','colonial-era layer'],
-['Seen from the Shore','Great as two islands, gilled, red-tongued, whiskered, with ash-grey wings.','folklore collections'],
-['The First Post of the House','Its turning body tells when and which way to build.','geomancy']],[
-['The Darkening','The moon reddened, and the people waited in dread.','eclipse lore'],
-['Pots and Mortars','They beat drum and gong, pot and mortar and can, with all their might.','recorded practice'],
-['Teeth-Marks','Upon the last moon remain the marks of the bite.','variant'],
-['The Winged Curse','A young teller in Los Angeles said Bathala cursed it to stay winged forever.','oral account, 2019'],
-['Swallowed into the Deep','The moon was gone. From laho comes naglaho: to vanish without trace.','language']],[
-['“Return Our Moon!”','So cried the whole village, and the serpent gave it back.','told in 1913'],
-['Lulled to the Deep','Some say not noise but sweet music put it to sleep, and the sky was left clear.','variant'],
-['The Gift of Tongues','Laho, Láwû, naglaho: its kin-names pass from language to language.','variant'],
-['Bamboo on the Last Moon','Bathala planted bamboo to guard it; behold the dark patches.','told in 1913'],
-['Crowned in Song and Screen','Opera, television, monster films and a prize-winning song: the serpent yet lives.','modern']]]},
-
-{ id:'hecate', extra:true, name:'Hecate', book:'The Book of Hecate', epithet:'Keeper of crossroads, bringer of torches', c:['#3d6b46','#e8c468'], sigil:'key',
+{ id:'hecate', name:'Hecate', book:'The Book of Hecate', epithet:'Keeper of crossroads, bringer of torches', c:['#3d6b46','#e8c468'], sigil:'key',
 about:'A Greek goddess, perhaps first of Caria, of thresholds, torches, ghosts and the nursing of the young. She has no birth-to-death story, so her Sorrowful beads are the sorrows she watches over.',
 sets:[[
 ['The Begetting','Asteria bore her, and Zeus honoured her above many.','Hesiod'],
@@ -192,7 +168,7 @@ sets:[[
 ['Keeping of the Keys','She bears the key; at Lagina they carried it in procession.','hymn, cult'],
 ['Enthroned at Lagina','Her great temple drew yearly crowds, and pilgrims have returned in our own day.','cult, modern']]]},
 
-{ id:'venus', extra:true, name:'Venus', book:'The Book of Venus', epithet:'Mother of Rome, rebranded as needed', c:['#c2476b','#f4d6b0'], sigil:'shell',
+{ id:'venus', name:'Venus', book:'The Book of Venus', epithet:'Mother of Rome, rebranded as needed', c:['#c2476b','#f4d6b0'], sigil:'shell',
 about:'A goddess of gardens who took on Aphrodite’s name and became ancestress of Caesar’s line. This book leans Roman. Where a detail waits to be checked, the verse says so.',
 sets:[[
 ['Hail, Mother of the Aeneads','Lucretius, who doubted that gods meddle, nonetheless began with her greeting.','poem'],
@@ -216,7 +192,7 @@ sets:[[
 ['Kept Under the Ash','Vesuvius buried Pompeii, and her painted face was kept.','cult, date unverified'],
 ['Genetrix Enthroned','In Caesar’s forum she sat as mother of the line. Three columns stand yet.','history']]]},
 
-{ id:'morrigan', extra:true, name:'The Morrígan', book:'The Book of the Great Queen', epithet:'Crow, eel, wolf, heifer, hag, queen', c:['#8f1d1d','#b9c2cc'], sigil:'crow',
+{ id:'morrigan', name:'The Morrígan', book:'The Book of the Great Queen', epithet:'Crow, eel, wolf, heifer, hag, queen', c:['#8f1d1d','#b9c2cc'], sigil:'crow',
 about:'A figure of medieval Irish literature, written down by Christian-era scribes: battle, prophecy, shape-shifting and the land. Whether she is one or three, the scholars still argue.',
 sets:[[
 ['The Crow on the Stone','She perched and warned the great bull that men were coming for him.','Táin'],
@@ -239,6 +215,30 @@ sets:[[
 ['Odras Becomes a River','She took a woman’s bull, and turned the pursuing woman to water.','place lore'],
 ['The Paps of the Morrígan','Hills bear her name: she is kept in the land itself.','place lore'],
 ['The Great Queen','Her name means queen, and there are those who honour her today.','living reception']]]},
+
+{ id:'bakunawa', extra:true, extra:true, name:'Bakunawa', book:'The Book of Bakunawa', epithet:'Who loved the moons not wisely, but by swallowing', c:['#0f7b7a','#f3e9b5'], sigil:'eclipse',
+about:'A serpent of Visayan eclipse lore, with Bikol and Tagalog kin. The sources are few and scattered, and none says anyone prayed to it. In the Sorrowful beads the passion belongs to the moon.',
+sets:[[
+['The First Telling','In 1668 a priest wrote what the islanders said: a great snake swallows the moon, and we make noise. The name speaks of a bent python.','early record'],
+['The Turtle Sister','The islanders slew its sister the turtle; and Bakunawa in grief swallowed the moon.','variant'],
+['The Seven Moons','Bathala made seven, one for each night; and from the deep the serpent rose to gaze.','told in 1913'],
+['The Feast of Halia','In Bikol, women sang to the full moon with drums, that it might not be taken.','Bikol variant'],
+['Children Who Guard the Moon','A ring of children shields the one who is Moon from the one who is Serpent.','game, 1935']],[
+['The Serpent on the Sword','Panay sword hilts bear its head, though what the smith meant we cannot surely say.','contested'],
+['Six Moons Swallowed','One by one it took them, and the nights grew dark.','told in 1913'],
+['The Priest’s Gloss','Buyser printed the tale and read Christ in the sun and Mary in the moon. That layer is his.','colonial-era layer'],
+['Seen from the Shore','Great as two islands, gilled, red-tongued, whiskered, with ash-grey wings.','folklore collections'],
+['The First Post of the House','Its turning body tells when and which way to build.','geomancy']],[
+['The Darkening','The moon reddened, and the people waited in dread.','eclipse lore'],
+['Pots and Mortars','They beat drum and gong, pot and mortar and can, with all their might.','recorded practice'],
+['Teeth-Marks','Upon the last moon remain the marks of the bite.','variant'],
+['The Winged Curse','A young teller in Los Angeles said Bathala cursed it to stay winged forever.','oral account, 2019'],
+['Swallowed into the Deep','The moon was gone. From laho comes naglaho: to vanish without trace.','language']],[
+['“Return Our Moon!”','So cried the whole village, and the serpent gave it back.','told in 1913'],
+['Lulled to the Deep','Some say not noise but sweet music put it to sleep, and the sky was left clear.','variant'],
+['The Gift of Tongues','Laho, Láwû, naglaho: its kin-names pass from language to language.','variant'],
+['Bamboo on the Last Moon','Bathala planted bamboo to guard it; behold the dark patches.','told in 1913'],
+['Crowned in Song and Screen','Opera, television, monster films and a prize-winning song: the serpent yet lives.','modern']]]},
 
 { id:'blacklady', from:'Sailor Moon', name:'Black Lady', book:'The Apocrypha of Chibi Moon', epithet:'A small lady, lost, found and forgiven', c:['#d1548e','#2a1a3a'], sigil:'moon', extra:true,
 about:'From Sailor Moon. A child is turned into a grown queen by a demon’s lies, and is brought home. This is fiction, and it knows the old story of the lost child well.',
