@@ -128,11 +128,11 @@
   if (!Sound.available) { $('sound').hidden = $('quiet').hidden = true; $('begin').textContent = 'Begin'; }
   $('home').onclick = () => setOpening(true);
   $('again').onclick = () => { T = 0; Sound.play(fig.id); };
-  // the shared hum under every shape: play its fullest chord, lit while it sounds
+  // the shared hum under every shape: play the last tone in the hum notes, lit while it sounds
   const humBtn = $('hum-btn');
   if (!Sound.available) humBtn.hidden = true;
   humBtn.onclick = () => {
-    const secs = Sound.taste(NOTES.hum.tones[2][1]);
+    const secs = Sound.taste(NOTES.hum.tones.at(-1)[1]);
     humBtn.setAttribute('aria-pressed', 'true'); clearTimeout(humBtn.timer);
     humBtn.timer = setTimeout(() => humBtn.setAttribute('aria-pressed', 'false'), secs * 1000);
   };
