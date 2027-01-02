@@ -1044,7 +1044,107 @@ a.w:hover .st,
 h2[tabindex="-1"]:focus {
   outline: 0;
 }
-/* the back room */
+/* the back room: Windows-style panels, grey faces with a violet title bar */
+.pane {
+  --face: #c0c0c0;
+  background: var(--face);
+  color: #000;
+  padding: 3px;
+  box-shadow:
+    inset 1px 1px #fff,
+    inset -1px -1px #404040,
+    inset 2px 2px #dfdfdf,
+    inset -2px -2px #808080,
+    0 0 0 1px #000,
+    0 14px 34px rgba(5, 2, 12, 0.55);
+  font: 400 15px/1.4 "Atkinson Hyperlegible", Arial, sans-serif;
+}
+.pane .tb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding-left: 10px;
+  background: #4d1ea6;
+  color: #fff;
+}
+.pane .tb h3 {
+  margin: 0;
+  font: 700 15px/1 Arial, sans-serif;
+  color: #fff;
+}
+.tb-x {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: #c0c0c0;
+  color: #000;
+  border: 0;
+  font: 700 20px/1 Arial, sans-serif;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px #fff,
+    inset -1px -1px #404040,
+    inset 2px 2px #dfdfdf,
+    inset -2px -2px #808080;
+}
+.tb-x:active {
+  box-shadow:
+    inset 1px 1px #404040,
+    inset -1px -1px #fff,
+    inset 2px 2px #808080,
+    inset -2px -2px #dfdfdf;
+}
+.wb {
+  padding: 14px 14px 12px;
+}
+.wb p {
+  margin: 0 0 14px;
+}
+.wr,
+.nf-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.wbtn,
+.nf-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 18px;
+  background: #c0c0c0;
+  color: #000;
+  border: 0;
+  font: 700 15px/1.2 Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px #fff,
+    inset -1px -1px #000,
+    inset 2px 2px #dfdfdf,
+    inset -2px -2px #808080;
+}
+.wbtn:hover,
+.nf-btn:hover {
+  background: #dcdcdc;
+}
+.wbtn:active,
+.nf-btn:active {
+  padding-top: 2px;
+  box-shadow:
+    inset 1px 1px #000,
+    inset -1px -1px #fff,
+    inset 2px 2px #808080,
+    inset -2px -2px #dfdfdf;
+}
+.tb-x:focus-visible,
+.wbtn:focus-visible,
+.nf-btn:focus-visible {
+  outline: 3px solid #4d1ea6;
+  outline-offset: 2px;
+}
 .br {
   position: absolute;
   left: 0;
@@ -1052,33 +1152,41 @@ h2[tabindex="-1"]:focus {
   width: 230px;
   margin-left: -115px;
   text-align: center;
-  color: #fff;
-  font:
-    700 17px/1.25 "Atkinson Hyperlegible",
-    sans-serif;
-  background: #14120a;
+  color: #000;
+  font: 700 17px/1.25 "Atkinson Hyperlegible", sans-serif;
+  background: #c0c0c0;
   border: 0;
   padding: 9px 12px;
+  min-height: 48px;
   display: block;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px #fff,
+    inset -1px -1px #000,
+    inset 2px 2px #dfdfdf,
+    inset -2px -2px #808080;
 }
 .br b {
   display: block;
-  font:
-    400 30px/1 VT323,
-    monospace;
-  color: #fff3a6;
+  font: 400 30px/1 VT323, monospace;
+  color: #4d1ea6;
 }
-button.br {
-  cursor: pointer;
-  background: #170a2b;
-  outline: 1px solid var(--vio);
-  min-height: 48px;
+.br:hover {
+  background: #dcdcdc;
 }
-button.br b {
-  color: #d9b8ff;
+.br:active {
+  box-shadow:
+    inset 1px 1px #000,
+    inset -1px -1px #fff,
+    inset 2px 2px #808080,
+    inset -2px -2px #dfdfdf;
 }
-button.br:hover {
-  background: #4d1ea6;
+.win200 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 260px;
+  margin-left: -130px;
 }
 #nf {
   position: fixed;
@@ -1093,57 +1201,34 @@ button.br:hover {
   display: none;
 }
 .nf-box {
-  width: min(440px, 100%);
+  width: min(460px, 100%);
   max-height: 100%;
   overflow: auto;
-  padding: 26px 24px;
-  background: #170a2b;
-  outline: 2px solid #b07cff;
-  box-shadow: 0 0 40px #6b2fd1;
-  color: #f4ecff;
-  font: 16px/1.5 monospace;
 }
 .nf-box .nf-code {
-  margin: 0 0 4px;
-  font: 400 56px/1 VT323, monospace;
-  color: #fff3a6;
+  margin: 0 0 2px;
+  font: 400 48px/1 VT323, monospace;
+  color: #4d1ea6;
 }
 .nf-box h2 {
-  margin: 4px 0 10px;
-  font: 400 30px/1.1 VT323, monospace;
-  color: #d9b8ff;
+  margin: 0 0 8px;
+  padding: 0;
+  background: none;
+  text-shadow: none;
+  font: 700 20px/1.2 Arial, sans-serif;
+  color: #000;
 }
 .nf-box p {
-  margin: 0 0 18px;
-  font-size: 15px;
+  margin: 0 0 16px;
 }
 .nf-row {
+  flex-direction: column;
+}
+.nf-row .nf-btn {
+  width: 100%;
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.nf-btn {
-  min-height: 48px;
-  min-width: 44px;
-  padding: 10px 16px;
-  background: #4d1ea6;
-  color: #fff;
-  border: 0;
-  outline: 1px solid #d9b8ff;
-  font: 15px monospace;
-  cursor: pointer;
-}
-.nf-btn.ghost {
-  background: #170a2b;
-}
-.nf-btn:hover {
-  background: #6a32d1;
-}
-.nf-btn:focus-visible,
-#b404:focus-visible,
-#b200:focus-visible {
-  outline: 3px solid #fff3a6;
-  outline-offset: 3px;
+  align-items: center;
+  justify-content: center;
 }
 #backroom[hidden],
 #hexes[hidden],
@@ -1156,6 +1241,10 @@ button.br:hover {
     width: 168px;
     margin-left: -84px;
     font-size: 15px;
+  }
+  .win200 {
+    width: 220px;
+    margin-left: -110px;
   }
 }
 @media (min-width: 821px) and (max-width: 1120px) {

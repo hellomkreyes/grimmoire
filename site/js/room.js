@@ -155,6 +155,7 @@ $("#b200").onclick = () =>
     setUI();
     $("#mb").focus();
   });
+$("#w200-x").onclick = () => $("#b200").click();
 // the 404 door: a page that cannot be found, with a way back or a way further in
 const notFound = $("#nf"),
   behind = [$("#bar"), $("#backroom"), $("#tl"), $("#tr"), $("#hint")];
@@ -175,6 +176,7 @@ $("#nf-ex").onclick = () => {
   closeNF();
   $("#b404").focus({ preventScroll: true });
 };
+$("#nf-x").onclick = () => $("#nf-ex").click();
 $("#nf-lobby").onclick = () => {
   closeNF();
   $("#b200").click();
@@ -399,7 +401,7 @@ function frame(now) {
     }
   else if (scene == "back") {
     put($("#b404"), [-0.56, 0.6, -2.55], 0, 1, R, U, Fw, f);
-    put($("#b200"), [1.6, -0.5, -2.55], 0, 1, R, U, Fw, f);
+    put($("#win200"), [1.6, -0.5, -2.55], 0, 1, R, U, Fw, f);
   }
   if (ok) {
     const base = (G, p) => {
