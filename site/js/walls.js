@@ -28,7 +28,7 @@ const ART = {
 const N = 14,
   LOW = [12, 13, 14, 15, 16, 17, 1, 2, 3, 5, 6, 7, 8, 10],
   HIGH = [],
-  NCH = 17;
+  NCH = 18;
 // open sites first (OPEN counts them), then the ones made of static. [picture, name, address, column]
 const SITES = [
     ["readme", "The Tech Witch's README", "https://chibimuere.com/readme/", 13],
@@ -90,6 +90,15 @@ const menuRow = (ul, e) => {
   };
   menuRow("#m1", m);
 });
+// both rows of walls are full, so this chapter is opened from Contents
+const extra = document.createElement("button");
+extra.type = "button";
+extra.textContent = $("#s18").dataset.n;
+extra.onclick = () => {
+  menu(false);
+  openCh(18, $("#mb"));
+};
+menuRow("#m1", extra);
 SITES.forEach(([k, n, u, col], i) => {
   slots[N + col] = NCH + 1 + i;
   const e = label(u ? "a" : "div", n, u ? "Visit site" : "Not open yet"),

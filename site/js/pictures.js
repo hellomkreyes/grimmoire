@@ -32,6 +32,7 @@ const prog = (G, src) => {
     ["at", 3],
     ["ci", 4],
     ["sl", 5],
+    ["tm", 6],
   ])
     gl.uniform1i(u[n], i);
   return { p, u };
@@ -314,6 +315,12 @@ const PIC = [
 ];
 PIC.length = 7;
 PIC.push(...MORE);
+// 18: How to Build Your Own Magic Circle
+PIC.push((g) => {
+  L(g, ci(0, 0, 0.9), 0.06);
+  for (let i = 0; i < 6; i++) L(g, ci(Math.sin((i * TAU) / 6) * 0.4, -Math.cos((i * TAU) / 6) * 0.4, 0.4), 0.035);
+  F(g, ci(0, 0, 0.14));
+});
 function mask(i) {
   const c = document.createElement("canvas");
   c.width = c.height = 512;
@@ -359,128 +366,219 @@ async function pictures() {
   );
   return c;
 }
-// the circle. discs: the nine angel numbers, 111 to 999. rim: each one again in binary, beside its disc. around the moon: the lesson from Fullmetal Alchemist,
-// and in the points of the star, clockwise: Saturn, the Moon, Gemini, the Sun, Mercury and the Black Moon
+// the circle, painted outside in. rim: "for ghouls gorls gays & theys. inspire + teach" in 8-bit ASCII, two rings.
+// then the eight moon phases, the witch's knot, the angel numbers, the Seed of Life, six zodiac signs,
+// and a sampaguita with Jupiter in its heart.
+// two pictures come out. ci: red is the line, green its glow, blue says "gold". when: the moment each stroke is painted
 function circle() {
   const n = 2048,
-    c = document.createElement("canvas");
-  c.width = c.height = n;
-  const g = c.getContext("2d");
-  g.fillStyle = "#000";
-  g.fillRect(0, 0, n, n);
-  g.translate(n / 2, n / 2);
-  g.scale(n / 2, n / 2);
-  const ring = (r, w) => L(g, ci(0, 0, r), w);
-  ring(0.985, 0.012);
-  ring(0.955, 0.005);
-  ring(0.822, 0.005);
-  ring(0.8, 0.012);
-  ring(0.775, 0.004);
-  ring(0.575, 0.012);
-  ring(0.548, 0.004);
-  const txt = (s, r, size, font) => {
-    g.fillStyle = "#fff";
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    [...s].forEach((q, i) => {
-      g.save();
-      g.rotate((i / s.length) * TAU);
-      g.translate(0, -r);
-      g.scale(size / 100, size / 100);
-      g.font = "100px " + font;
-      g.fillText(q, 0, 4);
-      g.restore();
-    });
+    U = 604; // units from the middle to the edge
+  const canvas = (fill) => {
+    const c = document.createElement("canvas");
+    c.width = c.height = n;
+    const g = c.getContext("2d");
+    g.fillStyle = fill;
+    g.fillRect(0, 0, n, n);
+    return [c, g];
   };
-  const at1 = (q, a, r, sz) => {
-    g.save();
-    g.rotate(a);
-    g.translate(0, -r);
-    g.scale(sz / 100, sz / 100);
-    g.fillStyle = "#fff";
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    g.font = "100px VT323,monospace";
-    g.fillText(q, 0, 4);
-    g.restore();
+  const [c, g] = canvas("#000"),
+    [au, y] = canvas("#000"),
+    [tm, w] = canvas("#fff");
+  const base = new DOMMatrix().translate(n / 2, n / 2).scale(n / 2 / U);
+  const END = 12.4; // the schedule below is in beats, out of this many
+  const times = []; // [draw(extra), start], applied to the "when" picture latest first, so the earliest stroke wins
+  const grey = (t) => {
+    const v = Math.max(0, Math.min(255, Math.round((t / END) * 255)));
+    return `rgb(${v},${v},${v})`;
   };
-  for (let i = 0; i < 9; i++) {
-    [...((i + 1) * 111).toString(2).padStart(10, "0")].forEach((q, j) =>
-      at1(q, ((i + (j - 4.5) / 11.2) / 9) * TAU, 0.888, 0.118),
-    );
-    const a = ((i + 0.5) / 9) * TAU;
-    F(g, hx(0.017, Math.sin(a) * 0.888, -Math.cos(a) * 0.888));
-    g.save();
-    g.rotate((i / 9) * TAU);
-    g.translate(0, -0.675);
-    L(g, ci(0, 0, 0.089), 0.008);
-    g.restore();
-    at1(String((i + 1) * 111), (i / 9) * TAU, 0.675, 0.112);
-    g.save();
-    g.rotate(((i + 0.5) / 9) * TAU);
-    const f = i / 9;
-    F(g, ci(0, -0.675, 0.05));
-    F(g, ci((f * 4 - 2) * 0.05, -0.675, 0.052), "#000");
-    L(g, ci(0, -0.675, 0.05), 0.006);
-    g.restore();
-  }
-  for (let k = 0; k < 2; k++) {
-    let p = "";
-    for (let i = 0; i < 3; i++) {
-      const a = (i / 3 + k / 6) * TAU;
-      p += (i ? "L" : "M") + Math.sin(a) * 0.54 + "," + -Math.cos(a) * 0.54;
+  const probe = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  // one shape: d, how it is transformed, line width, fill, gold or not, when it starts and how long it takes
+  const put = (d, m, { lw = 0, fill, line = "#fff", gold, t = 0, dur = 0.5 }) => {
+    const M = base.multiply(m),
+      P = new Path2D(d);
+    for (const [x, on] of [
+      [g, true],
+      [y, gold],
+    ]) {
+      x.setTransform(M);
+      if (fill) {
+        x.fillStyle = on || fill === "#000" ? fill : "#000";
+        x.fill(P);
+      }
+      if (lw) {
+        x.strokeStyle = on || line === "#000" ? line : "#000";
+        x.lineWidth = lw;
+        x.lineCap = x.lineJoin = "round";
+        x.stroke(P);
+      }
     }
-    L(g, p + "Z", 0.013);
-  }
-  L(g, hx(0.312), 0.008);
-  txt("ONE IS ALL · ALL IS ONE · ", 0.218, 0.086, "VT323,monospace");
-  // [line, solid]: Saturn, Moon, Gemini, Sun, Mercury, Black Moon (her crescent is filled in)
-  const SG = [
-    ["M-.35,-.95V.5M-.72,-.6H.02M-.35,-.02Q0,-.45 .38,-.2Q.72,.12 .36,.5Q.12,.8 .3,.93Q.48,1 .62,.8"],
-    ["M-.4,-.88A.9,.9 0 1 1 -.4,.88A1.02,1.02 0 0 0 -.4,-.88Z"],
-    ["M-.7,-.92Q0,-.5 .7,-.92M-.7,.92Q0,.5 .7,.92M-.3,-.7V.7M.3,-.7V.7"],
-    [ci(0, 0, 0.8) + ci(0, 0, 0.1)],
-    [ci(0, -0.2, 0.38) + "M0,.18V.95M-.3,.6H.3M-.4,-.95Q0,-.35 .4,-.95"],
-    ["M0,.3V1M-.32,.68H.32", "M-.3,-1A.66,.66 0 1 1 -.3,.26A.78,.78 0 0 0 -.3,-1Z"],
-  ];
-  SG.forEach(([p, q], i) => {
-    const a = ((i + 0.5) / 6) * TAU;
-    g.save();
-    g.rotate(a);
-    g.translate(0, -0.436);
-    g.scale(0.078, 0.078);
-    L(g, p, 0.17);
-    if (q) F(g, q);
-    g.restore();
+    const runs = d.split(/(?=M)/).map((s) => {
+      probe.setAttribute("d", s);
+      const len = probe.getTotalLength(),
+        k = Math.max(2, Math.ceil(len / 9));
+      return Array.from({ length: k + 1 }, (_, i) => probe.getPointAtLength((len * i) / k));
+    });
+    const steps = runs.reduce((a, r) => a + r.length - 1, 0);
+    times.push([
+      t,
+      (extra) => {
+        w.setTransform(M);
+        w.lineCap = "round";
+        w.lineWidth = lw + extra;
+        if (fill && fill !== "#000") {
+          w.fillStyle = grey(t + dur);
+          w.fill(P);
+        }
+        let i = steps;
+        for (const r of runs.slice().reverse())
+          for (let j = r.length - 1; j > 0; j--) {
+            w.strokeStyle = grey(t + (dur * --i) / steps);
+            w.beginPath();
+            w.moveTo(r[j - 1].x, r[j - 1].y);
+            w.lineTo(r[j].x, r[j].y);
+            w.stroke();
+          }
+      },
+    ]);
+  };
+  const I = new DOMMatrix();
+  const circ = (x, y, r) => `M${x},${y - r}A${r},${r} 0 1 1 ${x},${y + r}A${r},${r} 0 1 1 ${x},${y - r}Z`;
+  const at = (r, deg) => [r * Math.sin((deg * Math.PI) / 180), -r * Math.cos((deg * Math.PI) / 180)];
+  const word = (s, m, size, t, dur) => {
+    const M = base.multiply(m);
+    g.setTransform(M);
+    g.fillStyle = "#fff";
+    g.font = size + "px VT323,monospace";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(s, 0, size * 0.04);
+    times.push([
+      t,
+      (extra) => {
+        w.setTransform(M);
+        w.fillStyle = grey(t + dur);
+        w.fillRect(-(size * s.length + extra) / 4, -(size + extra) / 2, (size * s.length + extra) / 2, size + extra);
+      },
+    ]);
+  };
+
+  // the rim
+  const SAY = "for ghouls gorls gays & theys. inspire + teach",
+    half = Math.ceil(SAY.length / 2);
+  [SAY.slice(0, half), SAY.slice(half)].forEach((part, k) => {
+    const bits = [...part].map((q) => q.charCodeAt(0).toString(2).padStart(8, "0")).join(" ") + "  ";
+    [...bits].forEach((q, i) => {
+      if (q !== " ")
+        word(q, I.rotate((i / bits.length) * 360).translate(0, -[570, 528][k]), 34, 0.3 + k * 0.5 + (2 * i) / bits.length, 0.1);
+    });
   });
-  g.save();
-  g.clip(new Path2D(ci(0, 0, 0.165)));
-  F(g, ci(0, 0, 0.165));
-  F(g, ci(0.075, -0.035, 0.145), "#000");
-  g.restore();
-  L(g, ci(0, 0, 0.163), 0.004);
-  F(g, hx(0.045, 0.07, -0.03));
-  // red channel: the line. green channel: its glow
-  const s = document.createElement("canvas");
-  s.width = s.height = 128;
-  const h = s.getContext("2d");
+  put(circ(0, 0, 594), I, { lw: 4, t: 0, dur: 1.8 });
+  put(circ(0, 0, 504), I, { lw: 4, t: 0.4, dur: 1.8 });
+
+  // the witch's knot: a binding ring and four loops, each a double cord
+  const cord = (d, m, t, dur) => {
+    put(d, m, { lw: 22, line: "#000", t, dur });
+    put(d, m, { lw: 12, gold: true, t, dur });
+    put(d, m, { lw: 4, line: "#000", t, dur });
+  };
+  cord(circ(0, 0, 408), I, 2.4, 1.6);
+  [0, 90, 180, 270].forEach((a, i) =>
+    cord("M0,0C150,-150 120,-380 0,-492C-120,-380 -150,-150 0,0Z", I.rotate(a), 3.4 + i * 0.35, 1.2),
+  );
+
+  // eight moons, new at the top right and waxing clockwise
+  for (let i = 0; i < 8; i++) {
+    const [x, yy] = at(474, i * 45 + 22.5),
+      r = 23,
+      t = 4.9 + i * 0.13;
+    put(circ(x, yy, r), I, { lw: 3, fill: "#000", t });
+    if (!i) continue;
+    const k = i / 8,
+      wax = k <= 0.5,
+      q = wax ? k * 2 : (1 - k) * 2,
+      e = Math.max(0.01, r * Math.abs(1 - 2 * q)),
+      side = wax ? 1 : 0,
+      sw = q > 0.5 ? 1 : 0;
+    put(`M${x},${yy - r}A${r},${r} 0 0 ${side} ${x},${yy + r}A${e},${r} 0 0 ${sw === side ? 1 : 0} ${x},${yy - r}Z`, I, {
+      fill: "#fff",
+      gold: true,
+      t,
+    });
+  }
+  // nine angel numbers, threaded on the knot
+  for (let i = 0; i < 9; i++) {
+    const m = I.rotate(i * 40).translate(0, -408),
+      t = 5.5 + i * 0.12;
+    put(circ(0, 0, 39), m, { lw: 4, fill: "#000", t });
+    word(String((i + 1) * 111), m, 40, t, 0.5);
+  }
+
+  // the Seed of Life and the six signs, a touch larger than life
+  const S = I.scale(1.11),
+    R = 150;
+  put(circ(0, 0, R * 2.1), S, { lw: 3, t: 6.4, dur: 1 });
+  put(circ(0, 0, R * 2), S, { lw: 3, t: 6.6, dur: 1 });
+  for (let i = 0; i < 6; i++) put(circ(...at(R, i * 60), R), S, { lw: 3, t: 6.8 + i * 0.18, dur: 0.9 });
+  // Taurus, Gemini, Cancer, Virgo, Libra, Capricorn, clockwise from the top
+  [
+    "M-.75,-.95C-.65,-.4 -.3,-.28 0,-.28C.3,-.28 .65,-.4 .75,-.95M-.55,.32a.55,.6 0 1 0 1.1,0a.55,.6 0 1 0 -1.1,0",
+    "M-.75,-.9Q0,-.5 .75,-.9M-.75,.9Q0,.5 .75,.9M-.32,-.7V.7M.32,-.7V.7",
+    "M-.8,-.28a.28,.28 0 1 0 .56,0a.28,.28 0 1 0 -.56,0M-.8,-.28C-.6,-.95 .35,-.98 .85,-.55M.24,.28a.28,.28 0 1 0 .56,0a.28,.28 0 1 0 -.56,0M.8,.28C.6,.95 -.35,.98 -.85,.55",
+    "M-.95,-.55Q-.6,-.9 -.6,-.4V.6M-.6,-.4Q-.4,-.9 -.15,-.4V.6M-.15,-.4Q.05,-.9 .3,-.45V.35Q.35,.85 .8,.95M.3,-.1C.6,-.55 .95,-.35 .9,0C.82,.5 .45,.75 .05,.95",
+    "M-.9,.75H.9M-.9,.3H-.35C-.75,-.1 -.6,-.85 0,-.85C.6,-.85 .75,-.1 .35,.3H.9",
+    "M-.95,-.65Q-.6,-.9 -.45,-.35V.5M-.45,-.35C-.25,-.95 .3,-.9 .3,-.35V.35C.35,-.1 .95,0 .9,.38C.85,.8 .4,.75 .3,.35Q.25,.8 -.15,.95",
+  ].forEach((d, i) => {
+    const [x, yy] = at(R * 1.5, i * 60),
+      t = 8.1 + i * 0.2;
+    put(circ(x, yy, 40), S, { lw: 4, fill: "#000", t, dur: 0.4 });
+    put(d, S.translate(x, yy).scale(24), { lw: 0.17, gold: true, t: t + 0.2, dur: 0.6 });
+  });
+
+  // the sampaguita, layer by layer
+  put(circ(0, 0, 150), S, { lw: 5, fill: "#000", gold: true, t: 9.2, dur: 0.7 });
+  const petals = (num, off, d, t) => {
+    for (let i = 0; i < num; i++)
+      put(d, S.rotate((i * 360) / num + off), { lw: 5, line: "#000", fill: "#ddd", t: t + i * 0.07, dur: 0.5 });
+  };
+  petals(8, 0, "M0,0C-40,-30 -52,-108 0,-136C52,-108 40,-30 0,0Z", 9.5);
+  petals(8, 22.5, "M0,0C-30,-22 -38,-78 0,-98C38,-78 30,-22 0,0Z", 10.2);
+  petals(5, 0, "M0,0C-18,-14 -22,-46 0,-56C22,-46 18,-14 0,0Z", 10.8);
+  put(circ(0, 0, 36), S, { fill: "#fff", gold: true, t: 11.2, dur: 0.2 });
+  put("M-.6,-.5C-.4,-1 .25,-.95 .2,-.45C.15,-.05 -.3,.2 -.7,.35H.75M.4,-.8V.9", S.scale(25), {
+    lw: 0.2,
+    line: "#000",
+    t: 11.5,
+    dur: 0.8,
+  });
+
+  times.sort((a, b) => b[0] - a[0]);
+  for (const extra of [30, 5]) for (const [, draw] of times) draw(extra);
+
+  // red channel: the line. green channel: its glow. blue channel: gold
+  const small = document.createElement("canvas");
+  small.width = small.height = 128;
+  const h = small.getContext("2d");
   h.imageSmoothingQuality = "high";
   h.drawImage(c, 0, 0, 128, 128);
-  const o = document.createElement("canvas");
-  o.width = o.height = n;
-  const q = o.getContext("2d");
-  q.imageSmoothingQuality = "high";
-  q.drawImage(s, 0, 0, n, n);
-  q.globalCompositeOperation = "multiply";
-  q.fillStyle = "#0f0";
-  q.fillRect(0, 0, n, n);
+  const tint = (src, colour) => {
+    const [o, q] = canvas("#000");
+    q.imageSmoothingQuality = "high";
+    q.drawImage(src, 0, 0, n, n);
+    q.globalCompositeOperation = "multiply";
+    q.fillStyle = colour;
+    q.fillRect(0, 0, n, n);
+    return o;
+  };
+  const glow = tint(small, "#0f0"),
+    gilt = tint(au, "#00f");
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalCompositeOperation = "multiply";
   g.fillStyle = "#f00";
   g.fillRect(0, 0, n, n);
   g.globalCompositeOperation = "lighter";
-  g.drawImage(o, 0, 0);
-  return c;
+  g.drawImage(glow, 0, 0);
+  g.drawImage(gilt, 0, 0);
+  return [c, tm];
 }
 let masks = [],
   W = 0,
@@ -493,7 +591,9 @@ async function assets() {
     tex(G, 0, atlas());
     tex(G, 1, codes, { w: 64, h: 64, near: true });
   }
-  tex(A, 4, circle(), { mip: true });
+  const [ring, when] = circle();
+  tex(A, 4, ring, { mip: true });
+  tex(A, 6, when);
   tex(A, 5, slots, { w: N * 2, h: 1, near: true });
   masks = PIC.map((_, i) => tex(A, 2, mask(i)));
   kick();

@@ -205,7 +205,7 @@ function lost() {
 }
 
 // the opening
-const IN = 7.2;
+const IN = 7.8;
 function start() {
   if (scene != "room") {
     scene = "room";
@@ -346,24 +346,24 @@ function frame(now) {
   if (intro >= 0) {
     if (!gate) intro += dt;
     else gho = smooth(0, 1500, now - gate) * (0.86 + 0.14 * Math.sin(T * 1.6));
-    if (!gate) gho = 0.86 * (1 - smooth(2.4, 3, intro));
+    if (!gate) gho = 0.86 * (1 - smooth(3, 3.6, intro));
     const t = intro,
       h0 = (f * 0.94) / (0.46 * Math.min(W, H)) + FLOOR;
-    lit = gate ? 0 : smooth(0.1, 2.5, t) * 0.999 + 0.001;
-    if (t >= 2.5) lit = 1;
-    fla = smooth(2.3, 2.8, t) * (1 - smooth(3.0, 5.2, t));
-    const back = smooth(2.9, 4.4, t),
-      tilt = smooth(4.1, 6.5, t);
-    E = [0, mix(mix(h0, h0 + 0.5 + h0 * 0.35, back), 0, smooth(4.0, 6.1, t)), 0];
+    lit = gate ? 0 : Math.max(0, Math.min(1, (t - 0.1) / 3)) * 0.999 + 0.001;
+    if (t >= 3.1) lit = 1;
+    fla = smooth(2.9, 3.4, t) * (1 - smooth(3.6, 5.8, t));
+    const back = smooth(3.5, 5.0, t),
+      tilt = smooth(4.7, 7.1, t);
+    E = [0, mix(mix(h0, h0 + 0.5 + h0 * 0.35, back), 0, smooth(4.6, 6.7, t)), 0];
     pi = mix(-1.5707, REST, tilt);
-    rv = smooth(4.5, 7.1, t);
+    rv = smooth(5.1, 7.7, t);
     ya = 0;
     const b = $("#big");
-    if (t > 2.35 && t < 4 && b.className != "on") b.className = "on";
-    if (t > 4 && b.className == "on") b.className = "off";
+    if (t > 2.95 && t < 4.6 && b.className != "on") b.className = "on";
+    if (t > 4.6 && b.className == "on") b.className = "off";
     if (t >= IN) finish();
   }
-  if (intro >= 0 && !gate) zap = smooth(2.25, 2.6, intro) * (1 - smooth(4.2, 5.6, intro));
+  if (intro >= 0 && !gate) zap = smooth(2.85, 3.2, intro) * (1 - smooth(4.8, 6.2, intro));
   if (zp) {
     const z = (now - zp) / 1000;
     zap = Math.max(zap, smooth(0.05, 0.2, z) * (1 - smooth(1.3, 2.3, z)));

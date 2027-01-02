@@ -94,9 +94,9 @@ const bell = (c, o, x, f, v, r) => {
 };
 function ritual(c, o, t) {
   clap(c, o, t);
-  // one note as each disc draws itself
+  // one note after another while the circle is painted
   TUNE.forEach((f, i) => {
-    const x = t + 0.18 + i * 0.265;
+    const x = t + 0.18 + i * 0.31;
     bell(c, o, x, f, 0.27 / Math.sqrt(1 + i * 0.45), 1.7);
   });
   // the two notes, held from the first disc until the floor lands
