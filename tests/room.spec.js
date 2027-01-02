@@ -127,8 +127,28 @@ test("sacred geometry opens from its own folder, explains its music and passes a
   await page.locator("#about").click();
   await expect(page.locator("#notes")).toBeVisible();
   await axe(page, "geometry notes");
+  await page.locator("#healing summary").click();
+  await expect(page.locator("#healing-tones button")).toHaveCount(3);
+  await axe(page, "geometry healing tones");
   await page.keyboard.press("Escape");
   await expect(page.locator("#about")).toBeFocused();
+  await fits(page);
+  expect(problems).toEqual([]);
+});
+
+test("sacred geometry grows through its whole family tree", async ({ page }) => {
+  test.slow(); // eleven shapes, each painted in software on the test machine
+  const problems = await open(page);
+  await page.goto("/sacred-geometry/");
+  await page.locator("#quiet").click();
+  await expect(page.locator("#name")).toHaveText("Rose of Venus");
+  await page.locator("#grow").click();
+  await expect(page.locator("#name")).toHaveText("The Circle");
+  for (const name of ["Vesica Piscis", "Triquetra", "Seed of Life", "Egg of Life", "Flower of Life", "Fruit of Life", "Metatron’s Cube", "Five Solids", "Merkaba", "The Circle"]) {
+    await page.locator("#grow").click();
+    await expect(page.locator("#name")).toHaveText(name);
+  }
+  await axe(page, "geometry family tree");
   await fits(page);
   expect(problems).toEqual([]);
 });

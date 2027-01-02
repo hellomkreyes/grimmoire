@@ -108,6 +108,38 @@ const FIGURES = (() => {
     aura,
   ];
 
+  /* ---- The Circle: where the family tree starts ---- */
+  const circle = [
+    circles(origin, .66, { w: 2.4, a: 1.2, at: .8, dur: 3.4, segs: 150 }),
+    echoes(origin, .66, 12, .8, { segs: 72 }),
+    { n: 40, segs: 90, w: .7, a: .11, wob: 2, at: 3, span: 4, dur: 2,
+      f(i, u, t, o) { const a = u * TAU + i, r = .69 + (i % 10) * .022 * (1 + .4 * sin(t * .628 + i)); set(o, r * cos(a), r * sin(a), 0, i / 40); } },
+    beads(origin, 40, { at: .3 }),
+    aura,
+  ];
+
+  /* ---- Triquetra: three circles, each through the others' hearts ---- */
+  const qR = .58, qC = ringOf(3, qR / sqrt(3), UP);
+  const triquetra = [
+    // the knot itself: the half of each circle that faces the middle
+    { n: 9, segs: 90, w: 1.8, a: .85, wob: .4, at: 2, span: 2.4, dur: 2,
+      f(i, u, t, o) { const k = i % 3, c = qC[k], r = qR + ((i / 3 | 0) - 1) * .018, a = PI + k * TAU / 3 + u * PI;
+        set(o, c[0] + r * cos(a), c[1] + r * sin(a), 0, .05 + u * .35 + k * .15); spin(o, t * .04); } },
+    circles(qC, qR, { w: .9, a: .35 }, .04),
+    echoes(qC, qR, 5, .22, { segs: 48 }, .04),
+    beads(qC, 14, {}, .04), beads(origin, 26),
+    aura,
+  ];
+
+  /* ---- Egg of Life: seven circles that only touch ---- */
+  const eggC = [[0, 0], ...ringOf(6, .62, UP)];
+  const egg = [
+    circles(eggC, .31, { w: 1.8, span: 4, dur: 1.6, segs: 80 }, .05),
+    echoes(eggC, .31, 6, .75, { segs: 40, a: .24 }, .05),
+    beads(eggC, 14, {}, .05), beads(origin, 30),
+    aura,
+  ];
+
   /* ---- Metatron's Cube: thirteen touching circles, every centre joined ---- */
   const mC = [[0, 0], ...ringOf(6, .4, UP), ...ringOf(6, .8, UP)], pairs = [];
   mC.forEach((a, i) => mC.forEach((b, j) => { if (j > i) pairs.push([a, b, Math.hypot(a[0] - b[0], a[1] - b[1])]); }));
@@ -124,6 +156,46 @@ const FIGURES = (() => {
     beads(mC, 18, {}, .045), beads(origin, 32),
     aura,
   ];
+
+  /* ---- Fruit of Life: Metatron's thirteen circles, before anyone joins them ---- */
+  const fruit = [
+    circles(mC, .2, { w: 1.8, span: 4, dur: 1.4, segs: 56 }, .045),
+    echoes(mC, .2, 7, .8, { segs: 36, a: .26 }, .045),
+    beads(mC, 16, {}, .045), beads(origin, 32),
+    aura,
+  ];
+
+  /* ---- The five Platonic solids, each turning in its own seat ---- */
+  const cyc = pts => pts.flatMap(([a, b, c]) => [[a, b, c], [b, c, a], [c, a, b]]);
+  const pm = (a, b) => [[a, b], [a, -b], [-a, b], [-a, -b]];
+  const cube = [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [x, y, z])));
+  const shapes = [
+    [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]],
+    cube,
+    cyc([[1, 0, 0], [-1, 0, 0]]),
+    [...cube, ...cyc(pm(1 / PHI, PHI).map(([a, b]) => [0, a, b]))],
+    cyc(pm(1, PHI).map(([a, b]) => [0, a, b])),
+  ].map(v => v.map(p => p.map(x => x / Math.hypot(...v[0]))));
+  const seats = ringOf(5, .68, UP), solidR = .3;
+  const solidEdges = shapes.flatMap((v, k) => {
+    const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    const short = Math.min(...v.slice(1).map(p => d(v[0], p)));
+    return v.flatMap((a, i) => v.slice(i + 1).filter(b => d(a, b) < short * 1.01).map(b => [k, a, b]));
+  });
+  const seat = (o, k, p, t, h) => {
+    set(o, p[0] * solidR, p[1] * solidR, p[2] * solidR, h); yaw(o, t * .24 + k); pitch(o, .42);
+    o[0] += seats[k][0]; o[1] += seats[k][1];
+  };
+  const solids = [
+    { n: solidEdges.length, segs: 10, w: 1.6, a: .95, wob: .25, at: .2, span: 5, dur: .9,
+      f(i, u, t, o) { const [k, a, b] = solidEdges[i]; seat(o, k, a.map((v, j) => v + (b[j] - v) * u), t, k / 5 + u * .15); } },
+    { n: 15, segs: 60, w: .8, a: .2, wob: 2, at: 3, span: 2, dur: 1.6,
+      f(i, u, t, o) { const k = i % 5, a = u * TAU, r = solidR * (1.04 + (i / 5 | 0) * .07); set(o, seats[k][0] + r * cos(a), seats[k][1] + r * sin(a), 0, k / 5); } },
+    circles(origin, .3, { w: .9, a: .3, at: 4 }),
+    beads(origin, 30),
+    aura,
+  ];
+  solids.forEach((g, i) => { if (!i) g.whole = true; });
 
   /* ---- Merkaba: two tetrahedra turning against each other ---- */
   const tet = [[0, 1, 0], ...[0, 1, 2].map(i => [.943 * sin(i * TAU / 3), -1 / 3, .943 * cos(i * TAU / 3)])];
@@ -263,24 +335,39 @@ const FIGURES = (() => {
 
   // pal: four light colours the hue walks through. wash: two pigments for the painted ground.
   const list = [
-    { id: 'rose', name: 'Rose of Venus', groups: rose, pal: ['#fff0cf', '#ffb27a', '#ff5fa8', '#8a6bff'], wash: ['#5a1450', '#0d5a50'],
-      look: 'A five-petalled rose of looping gold line over a pink veil of fine threads.',
-      text: 'Watch Venus from Earth for eight years and, if you are patient, it draws you a flower. Venus laps the Sun thirteen times while we manage eight, and the near passes fall in five places, so the path closes into five petals. Astronomers call that a near-resonance. Lovers, quite sensibly, call it a rose.' },
+    { id: 'circle', name: 'The Circle', groups: circle, pal: ['#fffaf0', '#ffe6b8', '#9fe0ff', '#a892ff'], wash: ['#1d2a66', '#0d4a52'],
+      look: 'One bright circle around a single point of light, with fainter rings rippling inside and outside it.',
+      text: 'Everything in this family begins with one point and one turn of the compass. A circle has no corners and no favourite side, which is why so many traditions use it to mean the whole. Keep the compass at this width. You will need it again.' },
     { id: 'vesica', name: 'Vesica Piscis', groups: vesica, pal: ['#fffaf0', '#ffe1b0', '#9fe8d0', '#7f8cff'], wash: ['#173a52', '#3b2a5e'],
       look: 'Two overlapping circles, one above the other, filled with nested rings and a column of bright beads.',
-      text: 'Begin here, as the old geometers did: one circle, then a second whose edge rests on the heart of the first. The almond of light they share is the vesica, and from it a compass and a straight edge will give you a perfect triangle. A great deal follows from two things agreeing to overlap.' },
+      text: 'The old geometers began like this: one circle, then a second whose edge rests on the heart of the first. The almond of light they share is the vesica, and from it a compass and a straight edge will give you a perfect triangle. A great deal follows from two things agreeing to overlap.' },
+    { id: 'triquetra', glyph: [0], name: 'Triquetra', groups: triquetra, pal: ['#fff6e0', '#ffc2a0', '#ff8ad0', '#8aa8ff'], wash: ['#4a1a62', '#15435e'],
+      look: 'A three-pointed knot of looping bands, drawn inside three faint overlapping circles.',
+      text: 'Add a third circle so that each passes through the hearts of the other two, and a three-cornered knot appears. Older drawings call the three circles the tripod of life. The knot has served the Christian Trinity, Celtic carvers, modern witches, and three sisters in a certain television attic.' },
     { id: 'seed', name: 'Seed of Life', groups: seed, pal: ['#fff6d8', '#ffd98a', '#ff9be0', '#8fa0ff'], wash: ['#3a1a78', '#0f5c6a'],
       look: 'Seven equal circles, one in the middle and six around it, with a six-petalled flower woven at the centre.',
       text: 'Keep the compass at one width and walk it round the circle. It fits six times exactly, and with the first circle that makes seven, which is why so many people see the seven days of creation in it. The flower in the middle was never drawn. It simply arrives when the circles do.' },
+    { id: 'egg', name: 'Egg of Life', groups: egg, pal: ['#fffbea', '#ffd7a8', '#ffa6c8', '#86d8ff'], wash: ['#5a2348', '#143f6a'],
+      look: 'Seven equal circles that touch without overlapping, six of them around one in the middle.',
+      text: 'Now let the circles touch without overlapping. Picture them as balls stacked in a cube: there are eight, and the eighth is hiding politely behind the middle one. People compare it to an embryo at its eight cell stage, which is a lovely likeness, though nature packs hers a little more snugly.' },
     { id: 'flower', name: 'Flower of Life', groups: flower, pal: ['#fff3c4', '#ffcf5e', '#7df0b4', '#4fb4ff'], wash: ['#0e5a48', '#3a2270'],
       look: 'Nineteen overlapping circles in a honeycomb, ringed by a double circle.',
       text: 'Let the seed go on growing and you reach nineteen circles in a honeycomb, each passing through the hearts of its neighbours. The pattern is marked on the granite of the Osireion at Abydos, in Egypt, and has wandered through a great many cultures since. Its name is modern, and its patience is very old indeed.' },
+    { id: 'fruit', name: 'Fruit of Life', groups: fruit, pal: ['#fff8dc', '#ffd58a', '#ff9e8a', '#8fd0ff'], wash: ['#6a2a1c', '#173a66'],
+      look: 'Thirteen circles that touch, reaching out in six directions from the one in the middle.',
+      text: 'Let the flower grow two rings wider, then keep only thirteen circles that sit politely side by side. This is the fruit. It looks modest, like a handful of marbles, but every centre is waiting to be joined to every other. You can see where this is going.' },
     { id: 'metatron', glyph: [0, 2], name: 'Metatron’s Cube', groups: metatron, pal: ['#fff8dc', '#ffe08a', '#7fd0ff', '#9a7bff'], wash: ['#173f86', '#12604f'],
       look: 'Thirteen circles in a six-pointed arrangement, with a straight line joining every pair of centres.',
       text: 'Take thirteen circles from the flower, set them so they touch, and join every centre to every other. That is seventy-eight lines, and do feel free to count. Look long enough and you will find a cube inside it, then a star, then the shadows of other solids. It is named for an angel said to keep the heavenly records.' },
+    { id: 'solids', name: 'Five Solids', groups: solids, pal: ['#fff4cc', '#ffcb6b', '#6ff0c0', '#8f9cff'], wash: ['#3c3010', '#152f66'],
+      look: 'Five turning wire shapes arranged in a ring: a tetrahedron, a cube, an octahedron, a dodecahedron and an icosahedron.',
+      text: 'There are only five shapes whose faces, edges and corners are all alike: the tetrahedron, cube, octahedron, dodecahedron and icosahedron. Plato gave them fire, earth, air, the cosmos and water. People like to find all five inside Metatron’s Cube. Three sit there honestly. The last two need a generous squint.' },
     { id: 'merkaba', name: 'Merkaba', groups: merkaba, pal: ['#ffe9c0', '#ff9d5c', '#62f0d0', '#6a8dff'], wash: ['#5c2414', '#0c5560'],
       look: 'Two glowing tetrahedra, one pointing up and one down, passing through each other as they turn in opposite directions.',
       text: 'Two pyramids, one reaching up and one reaching down, turning through each other without ever quarrelling. The word is Hebrew for chariot, after the one in Ezekiel’s vision, and modern mystics picture it as a body of light that carries you. Geometers say star tetrahedron, and they are also correct.' },
+    { id: 'rose', name: 'Rose of Venus', groups: rose, pal: ['#fff0cf', '#ffb27a', '#ff5fa8', '#8a6bff'], wash: ['#5a1450', '#0d5a50'],
+      look: 'A five-petalled rose of looping gold line over a pink veil of fine threads.',
+      text: 'Watch Venus from Earth for eight years and, if you are patient, it draws you a flower. Venus laps the Sun thirteen times while we manage eight, and the near passes fall in five places, so the path closes into five petals. Astronomers call that a near-resonance. Lovers, quite sensibly, call it a rose.' },
     { id: 'yantra', glyph: [0, 4], name: 'Sri Yantra', groups: yantra, pal: ['#ffedc2', '#ff8f6b', '#ff4f8b', '#59d8b8'], wash: ['#6a1630', '#0f5a42'],
       look: 'Nine interlocking triangles around a single bright point, held in two rings of lotus petals.',
       text: 'Nine triangles, four rising and five descending, lace together around a single point called the bindu. It belongs to the living Hindu tradition of Sri Vidya, where it is honoured as the goddess herself and used for meditation. It is fiendishly hard to draw well, since every crossing must meet. Rest your gaze on the centre and let the rest come to you.' },
@@ -297,6 +384,10 @@ const FIGURES = (() => {
       look: 'A turning globe made of great circles, with points of light on its surface and a glow at its heart.',
       text: 'Every point on a sphere stands the same distance from its heart, and no place on it is first or last. Each ring here is a great circle, the widest a sphere can wear, and all of them share one centre. A bubble finds this shape without being taught. It is simply what holding everything evenly looks like.' },
   ];
+  // the family tree, in order, with what you do to grow each one into the next
+  list.tree = [['circle', 'Add a second circle.'], ['vesica', 'Add a third.'], ['triquetra', 'Keep walking the circle round.'], ['seed', 'Let the circles only touch.'],
+    ['egg', 'Overlap them again, and keep going.'], ['flower', 'Grow wider, then keep thirteen.'], ['fruit', 'Join every centre.'], ['metatron', 'Look for the solids inside.'],
+    ['solids', 'Cross two of the pyramids.'], ['merkaba', 'And back to one circle.']];
   list.opening = { id: '', name: 'Sacred Geometry', groups: opening, pal: ['#fff6dc', '#ffd58a', '#8ff0c8', '#a58bff'], wash: ['#2c1a66', '#0d5a4c'] };
   return list;
 })();

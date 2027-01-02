@@ -20,7 +20,7 @@ const Light = (() => {
     out vec2 st; out float when, alpha, hue, along, thread;
     vec3 place(vec4 p, vec2 e, float id){
       vec3 q=p.xyz; float r=length(q);
-      q*=1.+.03*sin(t*.72)+.018*sin(r*5.-t*.9);                          // breathing, and a ripple outward
+      q*=1.+.03*sin(t*.628)+.018*sin(r*5.-t*.9);                          // breathing, and a ripple outward
       float k=e.y*.0045; id*=1.7;
       q+=k*vec3(sin(q.y*6.+t*.8+id),sin(q.x*6.-t*.7+id*1.3),sin(q.x*5.+t*.6+id));
       vec2 w=tilt+vec2(.1*sin(t*.31),.07*sin(t*.23+1.));
@@ -74,7 +74,7 @@ const Light = (() => {
       float n=fbm(p*1.5+q*2.2+t*.02), m=fbm(p*.8-q*1.7+20.);
       vec3 c=mix(wash[0],wash[1],smoothstep(.36,.62,m));
       c*=.1+1.15*smoothstep(.25,.8,n);
-      c+=.35*mix(wash[1],wash[0],smoothstep(.3,.6,m))*exp(-r*r*1.6)*(.75+.25*sin(t*.72));
+      c+=.35*mix(wash[1],wash[0],smoothstep(.3,.6,m))*exp(-r*r*1.6)*(.75+.25*sin(t*.628));
       o=vec4(c*(.3+.9*exp(-r*r*.42)),1);
     }`;
   const FINAL_F = HEAD + NOISE + `

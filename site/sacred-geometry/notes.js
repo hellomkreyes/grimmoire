@@ -14,6 +14,36 @@ const NOTES = (() => {
       text: 'It is Earth’s year, doubled 32 times until we can hear it: 136.1 hertz. Charming arithmetic, after Hans Cousto, and not a law of nature.',
       tones: [['Earth’s year', one(E * 2)], ['The five notes', run(five, .45)]],
     },
+    healing: {
+      title: 'Healing tones?',
+      text: 'Some say 432 hertz settles you and 528 mends you. The evidence is thin, and nothing shows either repairs DNA or pain. Trust your ears.',
+      tones: [['Our 272', one(E * 2, 'hum')], ['432', one(432, 'hum')], ['528', one(528, 'hum')]],
+    },
+    circle: {
+      drawn: 'Hold one end of the compass still and walk the other all the way round. That is the whole recipe.',
+      heard: 'One long note, and halfway through, its fifth joins in.',
+      tones: [['The note', one(272, 'hum')], ['Its fifth', one(408, 'hum')]],
+    },
+    triquetra: {
+      drawn: 'Three equal circles, each centre on the other two. Keep the half of each that faces the middle.',
+      heard: 'Three circles, three notes, passing one another round the knot.',
+      tones: [['All three', run([272, 340, 408], .5)]],
+    },
+    egg: {
+      drawn: 'Seven circles of one size, each touching its neighbours and never crossing them.',
+      heard: 'Seven clear notes for the circles you see, and one soft one for the eighth you do not.',
+      tones: [['All eight', run([272, 306, 340, 408, 454, 544, 612, 681], .4)]],
+    },
+    fruit: {
+      drawn: 'Thirteen circles that touch: one in the middle and two along each of six spokes.',
+      heard: 'Thirteen plucks, moving from the middle outwards.',
+      tones: [['All thirteen', run([272, 306, 340, 408, 454, 544, 612, 681, 817, 907, 1089, 1225, 1361], .22, 'pluck')]],
+    },
+    solids: {
+      drawn: 'Each solid is drawn edge by edge: six, twelve, twelve, thirty and thirty.',
+      heard: 'Five slow notes, one for each solid, from the fewest faces to the most.',
+      tones: [['All five', run([272, 306, 340, 408, 454], .7)]],
+    },
     rose: {
       drawn: 'Draw the line from Earth to Venus for eight years and its tip loops five times. The fine threads join the two planets along the way.',
       heard: 'The two planets’ years, sped up until they sing. Earth plays 8 beats while Venus plays 13, and five high notes mark the petals.',
